@@ -1,0 +1,722 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "bom-ref": "gamevoice",
+      "type": "application",
+      "name": "GameVoice Local",
+      "version": "0.1.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "gamevoice:sbom:scope",
+        "value": "Reduced product, pinned build inputs and Windows services. Framework packs list archive identity. Windows system DLLs and pack member assemblies depend on the host and publish target."
+      }
+    ]
+  },
+  "components": [
+    {
+      "bom-ref": "desktop",
+      "type": "library",
+      "name": "GameVoice.Local",
+      "version": "0.1.0",
+      "scope": "required"
+    },
+    {
+      "bom-ref": "core",
+      "type": "library",
+      "name": "GameVoice core",
+      "version": "0.1.0",
+      "scope": "required"
+    },
+    {
+      "bom-ref": "native",
+      "type": "library",
+      "name": "GameVoice.Ocr",
+      "version": "0.1.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "gamevoice:artifact",
+          "value": "Native DLL is built locally from locked source"
+        }
+      ]
+    },
+    {
+      "bom-ref": "windows",
+      "type": "operating-system",
+      "name": "Microsoft Windows with UCRT, Win32, OneCore and SAPI",
+      "version": "Host-dependent",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "gamevoice:voices",
+          "value": "Installed English voices. No voice assets are redistributed."
+        }
+      ]
+    },
+    {
+      "bom-ref": "llvm-runtime",
+      "type": "library",
+      "name": "LLVM-MinGW static C++ runtime",
+      "version": "20261117",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "gamevoice:llvm:revision",
+          "value": "5b10d2d74929eae78912771222c9855af97496f4"
+        },
+        {
+          "name": "gamevoice:mingw64:revision",
+          "value": "41eb042358a52011b35350392130dcdc94a8ead8"
+        }
+      ]
+    },
+    {
+      "bom-ref": "build-tool:sdk-linux.tar.gz",
+      "type": "application",
+      "name": "dotnet-sdk",
+      "version": "10.0.404",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c0610757a818fde4b960d27a0ac421f273068a05dc5ec7abafc01dbf84e9cb4d"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.404/dotnet-sdk-10.0.404-linux-x64.tar.gz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT and notices in the SDK"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "gamevoice:input:role",
+          "value": "build-tool"
+        }
+      ]
+    },
+    {
+      "bom-ref": "build-tool:sdk-win.zip",
+      "type": "application",
+      "name": "dotnet-sdk",
+      "version": "10.0.404",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f94f02eb8451605a893164bbd9c14e7f00ac8914c370c322822e6ac91b106bcc"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.404/dotnet-sdk-10.0.404-win-x64.zip"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT and notices in the SDK"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "gamevoice:input:role",
+          "value": "build-tool"
+        }
+      ]
+    },
+    {
+      "bom-ref": "nuget:microsoft.netcore.app.host.win-x64.10.0.15.nupkg",
+      "type": "library",
+      "name": "Microsoft.NETCore.App.Host.win-x64",
+      "version": "10.0.15",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "41d6989224d9e273880072041c0fa7a2d8c92f1cf11e989e8967d3d589a066ad"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.host.win-x64/10.0.15/microsoft.netcore.app.host.win-x64.10.0.15.nupkg"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "gamevoice:input:role",
+          "value": "nuget"
+        },
+        {
+          "name": "gamevoice:revision",
+          "value": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7"
+        }
+      ]
+    },
+    {
+      "bom-ref": "nuget:microsoft.netcore.app.runtime.win-x64.10.0.15.nupkg",
+      "type": "library",
+      "name": "Microsoft.NETCore.App.Runtime.win-x64",
+      "version": "10.0.15",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7423f58917342b9e4bf276fb164d5726d2c90fe2fe989c552b9e39056256a035"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.win-x64/10.0.15/microsoft.netcore.app.runtime.win-x64.10.0.15.nupkg"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "gamevoice:input:role",
+          "value": "nuget"
+        },
+        {
+          "name": "gamevoice:revision",
+          "value": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7"
+        }
+      ]
+    },
+    {
+      "bom-ref": "nuget:microsoft.windows.sdk.net.ref.10.0.19041.57.nupkg",
+      "type": "library",
+      "name": "Microsoft.Windows.SDK.NET.Ref",
+      "version": "10.0.19041.57",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "90b18f2cf7d7a23f5b0bfe2b86d8dda45881481f677ce36eccaf6e9ab50b6b4b"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.net.ref/10.0.19041.57/microsoft.windows.sdk.net.ref.10.0.19041.57.nupkg"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "https://aka.ms/WinSDKLicenseURL"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "gamevoice:input:role",
+          "value": "nuget"
+        }
+      ]
+    },
+    {
+      "bom-ref": "nuget:microsoft.windowsdesktop.app.ref.10.0.15.nupkg",
+      "type": "library",
+      "name": "Microsoft.WindowsDesktop.App.Ref",
+      "version": "10.0.15",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "648517d72a772bc461be25ef637bba3c689de426ef71f73cff4b4c1cd63a77a6"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://api.nuget.org/v3-flatcontainer/microsoft.windowsdesktop.app.ref/10.0.15/microsoft.windowsdesktop.app.ref.10.0.15.nupkg"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "gamevoice:input:role",
+          "value": "nuget"
+        },
+        {
+          "name": "gamevoice:revision",
+          "value": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7"
+        }
+      ]
+    },
+    {
+      "bom-ref": "nuget:microsoft.windowsdesktop.app.runtime.win-x64.10.0.15.nupkg",
+      "type": "library",
+      "name": "Microsoft.WindowsDesktop.App.Runtime.win-x64",
+      "version": "10.0.15",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a036c174bac57a716e21dedccf96459804e4d8d8c31a08e3a8de649bf7684497"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://api.nuget.org/v3-flatcontainer/microsoft.windowsdesktop.app.runtime.win-x64/10.0.15/microsoft.windowsdesktop.app.runtime.win-x64.10.0.15.nupkg"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "gamevoice:input:role",
+          "value": "nuget"
+        },
+        {
+          "name": "gamevoice:revision",
+          "value": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7"
+        }
+      ]
+    },
+    {
+      "bom-ref": "nuget:system.speech.10.0.15.nupkg",
+      "type": "library",
+      "name": "System.Speech",
+      "version": "10.0.15",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "572213cc977fc545ac5947bc6ad098ed824eebab026a72568bb543916425090f"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://api.nuget.org/v3-flatcontainer/system.speech/10.0.15/system.speech.10.0.15.nupkg"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "gamevoice:input:role",
+          "value": "nuget"
+        },
+        {
+          "name": "gamevoice:revision",
+          "value": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7"
+        }
+      ]
+    },
+    {
+      "bom-ref": "build-tool:llvm-linux.tar.xz",
+      "type": "application",
+      "name": "llvm-mingw",
+      "version": "20261117",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e7a15a49a2ea95e9f3d8a9d0cfabe5052a4b10fb4777cc54de5a8c27b64bb701"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20261117/llvm-mingw-20261117-ucrt-ubuntu-22.04-x86_64.tar.xz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0 WITH LLVM-exception and MinGW components"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "gamevoice:input:role",
+          "value": "build-tool"
+        },
+        {
+          "name": "gamevoice:revision",
+          "value": "61b12e9bd8bdcc4acf15001fdb0bee1f056be50d"
+        }
+      ]
+    },
+    {
+      "bom-ref": "build-tool:llvm-win.zip",
+      "type": "application",
+      "name": "llvm-mingw",
+      "version": "20261117",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4d002e330a0f703625aa5ccbc37e96f8f824413e163bfc7336774aabd2c3a412"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20261117/llvm-mingw-20261117-ucrt-x86_64.zip"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0 WITH LLVM-exception and MinGW components"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "gamevoice:input:role",
+          "value": "build-tool"
+        },
+        {
+          "name": "gamevoice:revision",
+          "value": "61b12e9bd8bdcc4acf15001fdb0bee1f056be50d"
+        }
+      ]
+    },
+    {
+      "bom-ref": "build-tool:cmake-linux.tar.gz",
+      "type": "application",
+      "name": "cmake",
+      "version": "4.5.1",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "83b71181fb62b4fe8f26067a9321448572e7a43bd04ff6c7f54a24c33698f16d"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-linux-x86_64.tar.gz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause and bundled notices"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "gamevoice:input:role",
+          "value": "build-tool"
+        },
+        {
+          "name": "gamevoice:revision",
+          "value": "2803b0fd98c2b0e000d36ef834cf5c2d4992e653"
+        }
+      ]
+    },
+    {
+      "bom-ref": "build-tool:cmake-win.zip",
+      "type": "application",
+      "name": "cmake",
+      "version": "4.5.1",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bfe6eadb245dc8213e0d3feea316b520cb2aae92f5667ffd76059ba6b05c430c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-windows-x86_64.zip"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause and bundled notices"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "gamevoice:input:role",
+          "value": "build-tool"
+        },
+        {
+          "name": "gamevoice:revision",
+          "value": "2803b0fd98c2b0e000d36ef834cf5c2d4992e653"
+        }
+      ]
+    },
+    {
+      "bom-ref": "build-tool:ninja-linux.zip",
+      "type": "application",
+      "name": "ninja",
+      "version": "1.13.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5749cbc4e668273514150a80e387a957f933c6ed3f5f11e03fb30955e2bbead6"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-linux.zip"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "gamevoice:input:role",
+          "value": "build-tool"
+        },
+        {
+          "name": "gamevoice:revision",
+          "value": "3441b633c2fe2c494e958780ba0f4227b1327634"
+        }
+      ]
+    },
+    {
+      "bom-ref": "build-tool:ninja-win.zip",
+      "type": "application",
+      "name": "ninja",
+      "version": "1.13.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "07fc8261b42b20e71d1720b39068c2e14ffcee6396b76fb7a795fb460b78dc65"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "gamevoice:input:role",
+          "value": "build-tool"
+        },
+        {
+          "name": "gamevoice:revision",
+          "value": "3441b633c2fe2c494e958780ba0f4227b1327634"
+        }
+      ]
+    },
+    {
+      "bom-ref": "native-source:tesseract-source.zip",
+      "type": "library",
+      "name": "Tesseract",
+      "version": "5.5.5",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d590ac276138238eb80e4d5833f65cb057cb90d02088d78a05027190a5318e41"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://codeload.github.com/tesseract-ocr/tesseract/zip/4292f6890aa86ef64eba32090358f40f69dd6d28"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "gamevoice:input:role",
+          "value": "native-source"
+        },
+        {
+          "name": "gamevoice:revision",
+          "value": "4292f6890aa86ef64eba32090358f40f69dd6d28"
+        }
+      ]
+    },
+    {
+      "bom-ref": "native-source:leptonica-source.zip",
+      "type": "library",
+      "name": "Leptonica",
+      "version": "1.87.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0febcd4fc5cdc9c52d59509b45483d107f9f40922899e3f134ea615094ecbc77"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://codeload.github.com/DanBloomberg/leptonica/zip/13275a278eb55b5746e33f95fbf5a2c8f604b3ab"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "gamevoice:input:role",
+          "value": "native-source"
+        },
+        {
+          "name": "gamevoice:revision",
+          "value": "13275a278eb55b5746e33f95fbf5a2c8f604b3ab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "model.en",
+      "type": "data",
+      "name": "eng.traineddata",
+      "version": "4.1.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/eng.traineddata"
+        }
+      ],
+      "properties": [
+        {
+          "name": "gamevoice:revision",
+          "value": "65727574dfcd264acbb0c3e07860e4e9e9b22185"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "gamevoice",
+      "dependsOn": [
+        "desktop",
+        "core",
+        "native",
+        "model.en",
+        "windows",
+        "nuget:system.speech.10.0.15.nupkg",
+        "nuget:microsoft.netcore.app.runtime.win-x64.10.0.15.nupkg",
+        "nuget:microsoft.windowsdesktop.app.runtime.win-x64.10.0.15.nupkg",
+        "nuget:microsoft.windows.sdk.net.ref.10.0.19041.57.nupkg"
+      ]
+    },
+    {
+      "ref": "desktop",
+      "dependsOn": [
+        "core",
+        "native",
+        "windows",
+        "model.en",
+        "nuget:system.speech.10.0.15.nupkg",
+        "nuget:microsoft.windows.sdk.net.ref.10.0.19041.57.nupkg"
+      ]
+    },
+    {
+      "ref": "native",
+      "dependsOn": [
+        "native-source:tesseract-source.zip",
+        "native-source:leptonica-source.zip",
+        "llvm-runtime",
+        "windows"
+      ]
+    },
+    {
+      "ref": "core",
+      "dependsOn": []
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "target": "win-x64",
+  "sdkVersion": "10.0.404",
+  "runtimeVersion": "10.0.15",
+  "llvmRevision": "5b10d2d74929eae78912771222c9855af97496f4",
+  "inputs": [
+    {
+      "id": "dotnet-sdk",
+      "version": "10.0.404",
+      "role": "build-tool",
+      "platform": "linux-x64",
+      "file": "sdk-linux.tar.gz",
+      "sha256": "c0610757a818fde4b960d27a0ac421f273068a05dc5ec7abafc01dbf84e9cb4d",
+      "source": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.404/dotnet-sdk-10.0.404-linux-x64.tar.gz",
+      "provenance": "Microsoft .NET 10 release metadata and publisher SHA512",
+      "license": "MIT and notices in the SDK",
+      "sha512": "577d0eb17fec33d029104c5c63a1ab0accc3e28776274abef2218dbac5af18d2109b5406d26b31d76f5c245215e3ba0926a94c20246c672c41847c9e1eb1dc50"
+    },
+    {
+      "id": "dotnet-sdk",
+      "version": "10.0.404",
+      "role": "build-tool",
+      "platform": "win-x64",
+      "file": "sdk-win.zip",
+      "sha256": "f94f02eb8451605a893164bbd9c14e7f00ac8914c370c322822e6ac91b106bcc",
+      "source": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.404/dotnet-sdk-10.0.404-win-x64.zip",
+      "provenance": "Microsoft .NET 10 release metadata and publisher SHA512",
+      "license": "MIT and notices in the SDK",
+      "sha512": "330ddd2665b43cd2e428216a0d8ea1ac7bb19b5434fdc530e62010dc3b52823a620bf95489d628e1ed6f5122401793ee4887cca4a019122361a1231497f632ee"
+    },
+    {
+      "id": "Microsoft.NETCore.App.Host.win-x64",
+      "version": "10.0.15",
+      "role": "nuget",
+      "file": "microsoft.netcore.app.host.win-x64.10.0.15.nupkg",
+      "sha256": "41d6989224d9e273880072041c0fa7a2d8c92f1cf11e989e8967d3d589a066ad",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.host.win-x64/10.0.15/microsoft.netcore.app.host.win-x64.10.0.15.nupkg",
+      "upstream": "https://github.com/dotnet/dotnet",
+      "revision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+      "license": "MIT",
+      "scope": "build and, where listed in the publish graph, runtime"
+    },
+    {
+      "id": "Microsoft.NETCore.App.Runtime.win-x64",
+      "version": "10.0.15",
+      "role": "nuget",
+      "file": "microsoft.netcore.app.runtime.win-x64.10.0.15.nupkg",
+      "sha256": "7423f58917342b9e4bf276fb164d5726d2c90fe2fe989c552b9e39056256a035",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.win-x64/10.0.15/microsoft.netcore.app.runtime.win-x64.10.0.15.nupkg",
+      "upstream": "https://github.com/dotnet/dotnet",
+      "revision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+      "license": "MIT",
+      "scope": "build and, where listed in the publish graph, runtime"
+    },
+    {
+      "id": "Microsoft.Windows.SDK.NET.Ref",
+      "version": "10.0.19041.57",
+      "role": "nuget",
+      "file": "microsoft.windows.sdk.net.ref.10.0.19041.57.nupkg",
+      "sha256": "90b18f2cf7d7a23f5b0bfe2b86d8dda45881481f677ce36eccaf6e9ab50b6b4b",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.net.ref/10.0.19041.57/microsoft.windows.sdk.net.ref.10.0.19041.57.nupkg",
+      "upstream": "https://github.com/microsoft/CsWinRT",
+      "revision": null,
+      "license": "https://aka.ms/WinSDKLicenseURL",
+      "scope": "build and, where listed in the publish graph, runtime",
+      "revisionStatus": "The signed NuGet package identity and SHA256 are fixed. Its package metadata does not identify a source commit for the generated Windows SDK projections."
+    },
+    {
+      "id": "Microsoft.WindowsDesktop.App.Ref",
+      "version": "10.0.15",
+      "role": "nuget",
+      "file": "microsoft.windowsdesktop.app.ref.10.0.15.nupkg",
+      "sha256": "648517d72a772bc461be25ef637bba3c689de426ef71f73cff4b4c1cd63a77a6",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.windowsdesktop.app.ref/10.0.15/microsoft.windowsdesktop.app.ref.10.0.15.nupkg",
+      "upstream": "https://github.com/dotnet/dotnet",
+      "revision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+      "license": "MIT",
+      "scope": "build and, where listed in the publish graph, runtime"
+    },
+    {
+      "id": "Microsoft.WindowsDesktop.App.Runtime.win-x64",
+      "version": "10.0.15",
+      "role": "nuget",
+      "file": "microsoft.windowsdesktop.app.runtime.win-x64.10.0.15.nupkg",
+      "sha256": "a036c174bac57a716e21dedccf96459804e4d8d8c31a08e3a8de649bf7684497",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.windowsdesktop.app.runtime.win-x64/10.0.15/microsoft.windowsdesktop.app.runtime.win-x64.10.0.15.nupkg",
+      "upstream": "https://github.com/dotnet/dotnet",
+      "revision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+      "license": "MIT",
+      "scope": "build and, where listed in the publish graph, runtime"
+    },
+    {
+      "id": "System.Speech",
+      "version": "10.0.15",
+      "role": "nuget",
+      "file": "system.speech.10.0.15.nupkg",
+      "sha256": "572213cc977fc545ac5947bc6ad098ed824eebab026a72568bb543916425090f",
+      "source": "https://api.nuget.org/v3-flatcontainer/system.speech/10.0.15/system.speech.10.0.15.nupkg",
+      "upstream": "https://github.com/dotnet/dotnet",
+      "revision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+      "license": "MIT",
+      "scope": "build and, where listed in the publish graph, runtime"
+    },
+    {
+      "id": "llvm-mingw",
+      "version": "20261117",
+      "revision": "61b12e9bd8bdcc4acf15001fdb0bee1f056be50d",
+      "role": "build-tool",
+      "platform": "linux-x64",
+      "file": "llvm-linux.tar.xz",
+      "sha256": "e7a15a49a2ea95e9f3d8a9d0cfabe5052a4b10fb4777cc54de5a8c27b64bb701",
+      "source": "https://github.com/mstorsjo/llvm-mingw/releases/download/20261117/llvm-mingw-20261117-ucrt-ubuntu-22.04-x86_64.tar.xz",
+      "license": "Apache-2.0 WITH LLVM-exception and MinGW components"
+    },
+    {
+      "id": "llvm-mingw",
+      "version": "20261117",
+      "revision": "61b12e9bd8bdcc4acf15001fdb0bee1f056be50d",
+      "role": "build-tool",
+      "platform": "win-x64",
+      "file": "llvm-win.zip",
+      "sha256": "4d002e330a0f703625aa5ccbc37e96f8f824413e163bfc7336774aabd2c3a412",
+      "source": "https://github.com/mstorsjo/llvm-mingw/releases/download/20261117/llvm-mingw-20261117-ucrt-x86_64.zip",
+      "license": "Apache-2.0 WITH LLVM-exception and MinGW components"
+    },
+    {
+      "id": "cmake",
+      "version": "4.5.1",
+      "revision": "2803b0fd98c2b0e000d36ef834cf5c2d4992e653",
+      "role": "build-tool",
+      "platform": "linux-x64",
+      "file": "cmake-linux.tar.gz",
+      "sha256": "83b71181fb62b4fe8f26067a9321448572e7a43bd04ff6c7f54a24c33698f16d",
+      "source": "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-linux-x86_64.tar.gz",
+      "license": "BSD-3-Clause and bundled notices"
+    },
+    {
+      "id": "cmake",
+      "version": "4.5.1",
+      "revision": "2803b0fd98c2b0e000d36ef834cf5c2d4992e653",
+      "role": "build-tool",
+      "platform": "win-x64",
+      "file": "cmake-win.zip",
+      "sha256": "bfe6eadb245dc8213e0d3feea316b520cb2aae92f5667ffd76059ba6b05c430c",
+      "source": "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-windows-x86_64.zip",
+      "license": "BSD-3-Clause and bundled notices"
+    },
+    {
+      "id": "ninja",
+      "version": "1.13.2",
+      "revision": "3441b633c2fe2c494e958780ba0f4227b1327634",
+      "role": "build-tool",
+      "platform": "linux-x64",
+      "file": "ninja-linux.zip",
+      "sha256": "5749cbc4e668273514150a80e387a957f933c6ed3f5f11e03fb30955e2bbead6",
+      "source": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-linux.zip",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "ninja",
+      "version": "1.13.2",
+      "revision": "3441b633c2fe2c494e958780ba0f4227b1327634",
+      "role": "build-tool",
+      "platform": "win-x64",
+      "file": "ninja-win.zip",
+      "sha256": "07fc8261b42b20e71d1720b39068c2e14ffcee6396b76fb7a795fb460b78dc65",
+      "source": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "Tesseract",
+      "version": "5.5.5",
+      "revision": "4292f6890aa86ef64eba32090358f40f69dd6d28",
+      "role": "native-source",
+      "platform": "win-x64",
+      "file": "tesseract-source.zip",
+      "sha256": "d590ac276138238eb80e4d5833f65cb057cb90d02088d78a05027190a5318e41",
+      "source": "https://codeload.github.com/tesseract-ocr/tesseract/zip/4292f6890aa86ef64eba32090358f40f69dd6d28",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "Leptonica",
+      "version": "1.87.0",
+      "revision": "13275a278eb55b5746e33f95fbf5a2c8f604b3ab",
+      "role": "native-source",
+      "platform": "win-x64",
+      "file": "leptonica-source.zip",
+      "sha256": "0febcd4fc5cdc9c52d59509b45483d107f9f40922899e3f134ea615094ecbc77",
+      "source": "https://codeload.github.com/DanBloomberg/leptonica/zip/13275a278eb55b5746e33f95fbf5a2c8f604b3ab",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "osDependencies": [
+    {
+      "name": "Windows 11 x64, patched",
+      "version": "Supported Windows 11 releases",
+      "scope": "runtime, foreground GDI capture, Win32 hotkeys, UCRT, local WinRT speech and SAPI services",
+      "provenance": "Microsoft servicing and locally installed English speech voices",
+      "hash": "OS servicing boundary, depends on host SKU, build and installed voices"
+    }
+  ],
+  "mingwW64Revision": "41eb042358a52011b35350392130dcdc94a8ead8",
+  "trustedMicrosoftNuGetAuthorCertificateSha256": [
+    "9a1b131bee0605433056a4ea3815478a8e177961a968c6c0027c1093d1feb630",
+    "566a31882be208be4422f7cfd66ed09f5d4524a5994f50ccc8b05ec0528c1353"
+  ],
+  "verifiedReleaseMetadata": "https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json"
+}
