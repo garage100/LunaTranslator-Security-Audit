@@ -1,0 +1,2628 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "release",
+      "name": "LunaTranslator",
+      "version": "12.1.4.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1544b7a8d5fe78e208e67604b01d7f0345215909de9dfbe945cb93510bf44ef6"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/HIllya51/LunaTranslator/commit/d6ec6a8a28d87c7a381ea86cb3de555fbbc48d96"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "luna.audit:boundary",
+        "value": "Static release-file/publisher/CI evidence. Optional and unavailable runtime components are tracked in separate inventories."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "file",
+      "bom-ref": "file-0001-febb2cf1882d554c",
+      "name": "bass.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "febb2cf1882d554c3a958280777da0b69f07de6e262df271de11c56e4a54afd4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/DLL64/bass.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "BASS"
+        }
+      ],
+      "version": "2.4.18.3"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0002-9d8ee8d750def93e",
+      "name": "bassenc.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9d8ee8d750def93e927e62e35d02a4cc8457c509cfa561c47aed3381691f51f8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/DLL64/bassenc.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "BASS"
+        }
+      ],
+      "version": "2.4.17.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0003-97e34392e485e398",
+      "name": "bassenc_mp3.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "97e34392e485e398ce6ab821903894a1c8d28a41d5727676350a009d837bab38"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/DLL64/bassenc_mp3.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "BASS"
+        }
+      ],
+      "version": "2.4.1.7"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0004-d22bec909884e749",
+      "name": "bassenc_opus.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d22bec909884e74992195decd9715070276fcff1d33a2f95e9ec55428300cd4c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/DLL64/bassenc_opus.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "BASS"
+        }
+      ],
+      "version": "2.4.4.2"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0005-af0e891cc923bd68",
+      "name": "bassopus.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "af0e891cc923bd685a1cdde2842838458d0218afa0fdfd919a5e4582b6ab239b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/DLL64/bassopus.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "BASS"
+        }
+      ],
+      "version": "2.4.3.3"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0006-c9d9b511d68ccd92",
+      "name": "bass_aac.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c9d9b511d68ccd927d9b4e702fe47b9a9681a550715d6c353e2acfcbbf5737e2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/DLL64/bass_aac.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "BASS"
+        }
+      ],
+      "version": "2.4.7.2"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0007-a7cceef2750df2d5",
+      "name": "bass_spx.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a7cceef2750df2d5c4ea761782c453d4e8b98740846dfb477082fa8061e046e6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/DLL64/bass_spx.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "BASS"
+        }
+      ],
+      "version": "2.4.3.2"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0008-44c89e71fe6ddd57",
+      "name": "CVUtils.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "44c89e71fe6ddd5780734828d883fe9a6bacbc8d5a1bf2f243998a1e9b38d86e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/DLL64/CVUtils.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "LunaTranslator"
+        }
+      ],
+      "version": "12.1.4.3"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0009-9c9e6d822561c6c4",
+      "name": "DirectML.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9c9e6d822561c6c41b90e6994b3e8857cf1d66dbfb1e0c4c799c7c89b4e92da1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/DLL64/DirectML.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "DirectML"
+        }
+      ],
+      "version": "1.15.4+241025-1615.1.dml-1.15.fac7597"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0010-9d785e07566b4324",
+      "name": "libcurl-x64.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9d785e07566b4324b2d143ab598ba9082695648d478d131be0805d401ad6cdc7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/DLL64/libcurl-x64.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "libcurl"
+        }
+      ],
+      "version": "8.8.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0011-7a478bb70b468f31",
+      "name": "NativeUtils.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7a478bb70b468f31460c01e7ca734de4208e18d186f362bdd2911b4b8500f980"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/DLL64/NativeUtils.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "LunaTranslator"
+        }
+      ],
+      "version": "12.1.4.3"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0012-e7eedec6a6f26dc3",
+      "name": "onnxruntime.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e7eedec6a6f26dc39dc948276a75ef6d2bee3fff944d874ceed0bbd3b97bff40"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/DLL64/onnxruntime.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "ONNX Runtime"
+        }
+      ],
+      "version": "1.24.20260316.9.2d92497"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0034-6edbb48b891e3ee8",
+      "name": "LECommonLibrary.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6edbb48b891e3ee830e7b487f352d90044474a757905ff49d3b2abfdb980c211"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/Locale/Locale.Emulator/LECommonLibrary.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Locale Emulator"
+        }
+      ],
+      "version": "0.0.0.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0036-2a81cb20b5b705d8",
+      "name": "LEProc.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2a81cb20b5b705d84416fd8b1cd9a819b1cafaeccc0c1e23c289884310ec0461"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/Locale/Locale.Emulator/LEProc.exe"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Locale Emulator"
+        }
+      ],
+      "version": "0.0.0.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0037-82fae0f44f4ca0c9",
+      "name": "LoaderDll.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "82fae0f44f4ca0c9c37907df74cef2415eeb5fae1cf8d4f36f34ffcaf7e3cc0c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/Locale/Locale.Emulator/LoaderDll.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Locale Emulator"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0038-c79c175fdad174aa",
+      "name": "LocaleEmulator.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c79c175fdad174aa46a72197d148316299a56f950aaab1b84930d09ee1084a88"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/Locale/Locale.Emulator/LocaleEmulator.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Locale Emulator"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0040-212e05f6edec730c",
+      "name": "LRHookx32.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "212e05f6edec730c817ea8fbf3ff1f57016d4a9ade6419e14e63447647dcb739"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/Locale/Locale_Remulator/LRHookx32.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Locale Remulator"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0041-4eac926f20bd80a0",
+      "name": "LRHookx64.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4eac926f20bd80a0996fb94d0d3cd38dd3fced5b1cd4caebb0dbcbdae096a225"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/Locale/Locale_Remulator/LRHookx64.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Locale Remulator"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0042-35d36ee18b75994e",
+      "name": "LRProc.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "35d36ee18b75994ea922e8c0592a2e292c001e469a3bd8c78ab3959dcdf8e4e2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/Locale/Locale_Remulator/LRProc.exe"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Locale Remulator"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0043-68ca3b16ade3cb5a",
+      "name": "LRSubMenus.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "68ca3b16ade3cb5a69b6b7167d2501254c64a65d2d6e7c65fb4abf8c85a645b4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/Locale/Locale_Remulator/LRSubMenus.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Locale Remulator"
+        }
+      ],
+      "version": "1.0.0.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0044-13769785c6ff67d0",
+      "name": "ntleaj.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "13769785c6ff67d01b7aa63252812e4aa9da08f5984e9a586bb78d092b7c5ad2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/Locale/ntleas046_x64/x64/ntleaj.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "NTLEA"
+        }
+      ],
+      "version": "1.0.0.44"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0045-ce2359653d52229a",
+      "name": "ntleak.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ce2359653d52229ab672401a73ac48d35992c01bc5b6184067a5c609c77f04e6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/Locale/ntleas046_x64/x64/ntleak.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "NTLEA"
+        }
+      ],
+      "version": "1.0.0.44"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0046-49aacc6ddc9bc3f9",
+      "name": "ntleas.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "49aacc6ddc9bc3f9ee26b93e2c6d1177de9ce9d5dd6c0f8d4d38800427c5b3b1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/Locale/ntleas046_x64/x64/ntleas.exe"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "NTLEA"
+        }
+      ],
+      "version": "1.0.0.44"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0047-659b8414522eaf44",
+      "name": "ntleah.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "659b8414522eaf4414152ef0e08f3f1a9b0160665b6ea08997790c5d655b1106"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/Locale/ntleas046_x64/x86/ntleah.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "NTLEA"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0048-21e61a92faf22c6a",
+      "name": "ntleai.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "21e61a92faf22c6ac9268dd88a117d8a4ed23e0604f406d8b978d2609d9b1620"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/Locale/ntleas046_x64/x86/ntleai.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "NTLEA"
+        }
+      ],
+      "version": "1.0.0.44"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0049-cc68f8c3311bca56",
+      "name": "ntleaj.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cc68f8c3311bca56150f8c1bfe2b9621d8b7f47341969b62263803f05f135984"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/Locale/ntleas046_x64/x86/ntleaj.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "NTLEA"
+        }
+      ],
+      "version": "1.0.0.44"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0050-390f8c23fe13f8b9",
+      "name": "ntleak.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "390f8c23fe13f8b9adaacc17f3d6303baf0e2d0dc3575bfd484edec24945d1c9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/Locale/ntleas046_x64/x86/ntleak.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "NTLEA"
+        }
+      ],
+      "version": "1.0.0.44"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0051-8056c16b5fb104ea",
+      "name": "ntleas.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8056c16b5fb104ea51359801a10083e425696e26014610af8a15b60fbbfac4a8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/Locale/ntleas046_x64/x86/ntleas.exe"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "NTLEA"
+        }
+      ],
+      "version": "1.0.0.44"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0052-09b7aa76f7a6b46e",
+      "name": "BakinClrHelper.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "09b7aa76f7a6b46ee3d8b52cf91f9657038b336c76b37e284454328f791b6206"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/LunaHook/BakinClrHelper.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "LunaTranslator"
+        }
+      ],
+      "version": "0.0.0.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0053-2fe7dc2573de5861",
+      "name": "LunaHook32.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2fe7dc2573de58610e45cb2df1fd716dd82fd2cce40067cd09a6ef09fa2be8e7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/LunaHook/LunaHook32.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "LunaTranslator"
+        }
+      ],
+      "version": "12.1.4.3"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0054-21dab61cdd739745",
+      "name": "LunaHook64.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "21dab61cdd7397451090d6517381a45d24608199a6fb81453d8db470d7590658"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/LunaHook/LunaHook64.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "LunaTranslator"
+        }
+      ],
+      "version": "12.1.4.3"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0055-fcc19bebd44574d2",
+      "name": "LunaHost64.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fcc19bebd44574d2a891edb289bbf2998cc675f3e6e9b1897fffb899a425561b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/LunaHook/LunaHost64.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "LunaTranslator"
+        }
+      ],
+      "version": "12.1.4.3"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0056-e703c1a6b31ac4d2",
+      "name": "LunaTmpFontLoader.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e703c1a6b31ac4d2e42c775050f5e0e326dde860c62754118464684211267d2e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/LunaHook/LunaTmpFontLoader.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "LunaTranslator"
+        }
+      ],
+      "version": "0.0.0.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0057-ac2bfa0c5a801544",
+      "name": "LunaSubprocess32.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ac2bfa0c5a801544a3a140ccec9e44a5b0a4e64ee71d204b1665578a07e8d77e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/LunaSubprocess32.exe"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "LunaTranslator"
+        }
+      ],
+      "version": "12.1.4.3"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0058-606fa48365927a2d",
+      "name": "LunaSubprocess64.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "606fa48365927a2d2595cb620afedb9011187d177d4f4dafab693eeb4d0ff326"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/LunaSubprocess64.exe"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "LunaTranslator"
+        }
+      ],
+      "version": "12.1.4.3"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0198-553bcd60e4a8915f",
+      "name": "Magpie.Core.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "553bcd60e4a8915fcfad13acfb35a03c97a395ad129870f24b0891b34d3130f3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/Magpie/Magpie.Core.exe"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Magpie"
+        }
+      ],
+      "version": "dev"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0199-8d7522a27e03f497",
+      "name": "det.onnx",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8d7522a27e03f4976b412da76905a227bb07fbcfd434e0ae482051bd19f5f9ce"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/ocrmodel/edbc9c4eb1752a6860d6465ce760f7a0/det.onnx"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "ONNX ModelProto (bounded wire inspection)"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "OCR model"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0200-d1979e9f794c464c",
+      "name": "dict.txt",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d1979e9f794c464c0d2e0b70a7fe14dd978e9dc644c0e71f14158cdf8342af1b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/ocrmodel/edbc9c4eb1752a6860d6465ce760f7a0/dict.txt"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "text"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "OCR model"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0201-a96e79c6aca31e6c",
+      "name": "info.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a96e79c6aca31e6c0699d02274e85bc3ab71259654e6ef7ce7db9c8e2932ace1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/ocrmodel/edbc9c4eb1752a6860d6465ce760f7a0/info.json"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "JSON text"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "OCR model"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0202-89ba7ff3401f752c",
+      "name": "rec.onnx",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "89ba7ff3401f752c1ac7cd5647ebfd2eebb60f3d91ee97f7ead71ec37d332acb"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/ocrmodel/edbc9c4eb1752a6860d6465ce760f7a0/rec.onnx"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "ONNX ModelProto (bounded wire inspection)"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "OCR model"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0203-b864b04aa94ca6d8",
+      "name": "FluentUI3StylePlugin.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b864b04aa94ca6d8485a2be2c43c14980a8085e3a6ee80fc17766d5f030f950b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/plugins/styles/FluentUI3StylePlugin.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "FluentUI3"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0204-8efda0374a4b4df9",
+      "name": "concrt140.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8efda0374a4b4df975feeefbea3d86cafdd36802a0144c3d261295bd268071c7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/concrt140.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "MSVC runtime"
+        }
+      ],
+      "version": "14.52.37029.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0205-eff52743773eb550",
+      "name": "libffi-8.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/libffi-8.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "SQLite / libffi"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0206-59d325227321d52b",
+      "name": "msvcp140.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/msvcp140.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "MSVC runtime"
+        }
+      ],
+      "version": "14.52.37029.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0207-1c6522f4d0055391",
+      "name": "msvcp140_1.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1c6522f4d005539109aa040f063659704bfda94a224142f50942573cfbcf7ec9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/msvcp140_1.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "MSVC runtime"
+        }
+      ],
+      "version": "14.52.37029.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0208-56318c983acc3914",
+      "name": "msvcp140_2.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "56318c983acc3914f8523be61f6b1f1c91e6c1ae4b6c531169882aa59baaec6b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/msvcp140_2.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "MSVC runtime"
+        }
+      ],
+      "version": "14.52.37029.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0209-b5f5732741875022",
+      "name": "pyexpat.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b5f57327418750229656c30a809308669797cf30d7da3705f8cd584c2b8a038b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/pyexpat.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "CPython"
+        }
+      ],
+      "version": "3.13.13"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0210-d743b8be10631f6a",
+      "name": "pylibs.zip",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d743b8be10631f6a0ba13e8c4b059c4ca4984d574621c0ef05d1f41fa918eed0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/pylibs.zip"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "ZIP"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "CPython"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0598-8d2ff4ce9096ddcc",
+      "name": "Qt5Core.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/Qt5/bin/Qt5Core.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Qt5"
+        }
+      ],
+      "version": "5.15.2.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0599-5e7d2d41b8b92a88",
+      "name": "Qt5Gui.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5e7d2d41b8b92a880e83b8cc0ca173f5da61218604186196787ee1600956be1e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/Qt5/bin/Qt5Gui.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Qt5"
+        }
+      ],
+      "version": "5.15.2.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0600-7348cfc6444438b8",
+      "name": "Qt5Svg.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7348cfc6444438b8845fb3f59381227325d40ca2187d463e82fc7b8e93e38db5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/Qt5/bin/Qt5Svg.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Qt5"
+        }
+      ],
+      "version": "5.15.2.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0601-3788c669d4b645e5",
+      "name": "Qt5Widgets.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3788c669d4b645e5a576de9fc77fca776bf516d43c89143dc2ca28291ba14358"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/Qt5/bin/Qt5Widgets.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Qt5"
+        }
+      ],
+      "version": "5.15.2.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0602-42dde60befcf1d9f",
+      "name": "qsvgicon.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "42dde60befcf1d9f96b8366a9988626b97d7d0d829ebea32f756d6ecd9ea99a8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/Qt5/plugins/iconengines/qsvgicon.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Qt5"
+        }
+      ],
+      "version": "5.15.2.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0603-36174dd4c5f37c5f",
+      "name": "qgif.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "36174dd4c5f37c5f065c7a26e0ac65c4c3a41fdc0416882af856a23a5d03bb9d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/Qt5/plugins/imageformats/qgif.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Qt5"
+        }
+      ],
+      "version": "5.15.2.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0604-f4a229a082d16f80",
+      "name": "qicns.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f4a229a082d16f80016f366156a2b951550f1e9df6d4177323bbedd92a429909"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/Qt5/plugins/imageformats/qicns.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Qt5"
+        }
+      ],
+      "version": "5.15.2.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0605-1982a635db965230",
+      "name": "qico.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1982a635db9652304131c9c6ff9a693e70241600d2ef22b354962aa37997de0b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/Qt5/plugins/imageformats/qico.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Qt5"
+        }
+      ],
+      "version": "5.15.2.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0606-fb4e980cb5fafa8a",
+      "name": "qjpeg.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fb4e980cb5fafa8a4cd4239329aed93f7c32ed939c94b61fb2df657f3c6ad158"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/Qt5/plugins/imageformats/qjpeg.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Qt5"
+        }
+      ],
+      "version": "5.15.2.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0607-b3498f0a10ac4cb4",
+      "name": "qsvg.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b3498f0a10ac4cb42cf7213db4944a34594ff36c78c50a0f249c9085d1b1ff39"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/Qt5/plugins/imageformats/qsvg.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Qt5"
+        }
+      ],
+      "version": "5.15.2.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0608-5b641dec81aec1cf",
+      "name": "qtga.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5b641dec81aec1cf7ac0cce9fc067bb642fbd32da138a36e3bdac3bb5b36c37a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/Qt5/plugins/imageformats/qtga.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Qt5"
+        }
+      ],
+      "version": "5.15.2.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0609-825174429ced6b3d",
+      "name": "qtiff.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "825174429ced6b3dab18115dbc6c9da07bf5248c86ec1bd5c0dcaeca93b4c22d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/Qt5/plugins/imageformats/qtiff.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Qt5"
+        }
+      ],
+      "version": "5.15.2.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0610-0f05969fb926a62a",
+      "name": "qwbmp.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0f05969fb926a62a338782b32446ea3e28e4bfbffc0dbd25ed303fab3404abac"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/Qt5/plugins/imageformats/qwbmp.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Qt5"
+        }
+      ],
+      "version": "5.15.2.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0611-6e37acd0d357871f",
+      "name": "qwebp.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6e37acd0d357871f92b7fde7206c904c734caa02f94544df646957df8c4987af"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/Qt5/plugins/imageformats/qwebp.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Qt5"
+        }
+      ],
+      "version": "5.15.2.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0612-3333ba244c97264e",
+      "name": "qwindows.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3333ba244c97264e3bd19db5953efa80a6e47aaced9d337ac3287ec718162b85"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/Qt5/plugins/platforms/qwindows.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Qt5"
+        }
+      ],
+      "version": "5.15.2.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0613-d9b21182952682fe",
+      "name": "qwindowsvistastyle.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d9b21182952682fe7ba63af1df24e23ace592c35b3f31eceef9f0eabeb5881b9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/Qt5/plugins/styles/qwindowsvistastyle.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Qt5"
+        }
+      ],
+      "version": "5.15.2.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0614-d6e45fd8c3b3f93f",
+      "name": "QtCore.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d6e45fd8c3b3f93f52c4d1b6f9e3ee220454a73f80f65f3d70504bd55415ea37"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/QtCore.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "PyQt5"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0615-a9408e3b15ff3030",
+      "name": "QtGui.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a9408e3b15ff3030f0e9acb3429000d253d3bb7206f750091a7130325f6d0d72"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/QtGui.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "PyQt5"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0616-273c667aaeeb15ca",
+      "name": "QtSvg.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "273c667aaeeb15caab83084fd7f2477b97a1d1e585772f2f2cfbed1b4135be3b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/QtSvg.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "PyQt5"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0617-a1e97a2ab434c6ae",
+      "name": "QtWidgets.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a1e97a2ab434c6ae5e56491c60172e59cdcce42960734e8bdf5d851b79361071"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/QtWidgets.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "PyQt5"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0618-dd4ac7255d496792",
+      "name": "sip.cp313-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dd4ac7255d4967926e6307bae43a3b4fa4f617126a79f916faaa11c8b123862a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/PyQt5/sip.cp313-win_amd64.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "PyQt5-sip"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0620-cbc4876275178244",
+      "name": "python3.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cbc4876275178244905ee45a9ee6ec9fa4bfb9aad6209a03b756d38a186f80d1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/python3.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "CPython"
+        }
+      ],
+      "version": "3.13.13"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0621-6964e590037c41d6",
+      "name": "python313.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6964e590037c41d631fd1215f05af154f7fa68105993c6f573a20689b473f1ac"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/python313.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "CPython"
+        }
+      ],
+      "version": "3.13.13"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0622-ddf1221851814943",
+      "name": "select.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ddf1221851814943a82ed8a986d228463404da2ada969661bdd69223f14fc050"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/select.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "CPython"
+        }
+      ],
+      "version": "3.13.13"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0623-5932500d09fbd725",
+      "name": "sqlite3.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5932500d09fbd72559173b5abb7f5174d400f968f08680a1090e75b75bb03bc9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/sqlite3.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "SQLite / libffi"
+        }
+      ],
+      "version": "3.50.4.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0624-b965a80346ee95db",
+      "name": "unicodedata.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b965a80346ee95dbec0b147faab329f3276ba24fceb8df5df171367649f116f3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/unicodedata.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "CPython"
+        }
+      ],
+      "version": "3.13.13"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0625-eb1ee979bf023247",
+      "name": "vcruntime140.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eb1ee979bf02324712346e5bdbfc59c785388bc50d18cc2688aae4b0734915a0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/vcruntime140.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "MSVC runtime"
+        }
+      ],
+      "version": "14.52.37029.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0626-a14b4a42a2c6df04",
+      "name": "vcruntime140_1.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a14b4a42a2c6df04d6d53a8340816023d953406f7f3d94996c7cab30c414ff63"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/vcruntime140_1.dll"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "MSVC runtime"
+        }
+      ],
+      "version": "14.52.37029.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0627-1bf985b54f529a3c",
+      "name": "_bz2.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1bf985b54f529a3cbb3e52532791cc4d4c64009142d37b54eb3521adec203d5c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/_bz2.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "CPython"
+        }
+      ],
+      "version": "3.13.13"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0628-96b07339d52c74f2",
+      "name": "_ctypes.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "96b07339d52c74f2a1dd043df5eb931e4072eed90a3a8715ffec751d818e4117"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/_ctypes.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "CPython"
+        }
+      ],
+      "version": "3.13.13"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0629-398117a6af493e34",
+      "name": "_decimal.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "398117a6af493e34f56ec0d78ced9901b20b8e895686ce5966edeadb23507056"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/_decimal.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "CPython"
+        }
+      ],
+      "version": "3.13.13"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0630-fbce9a1190a228c5",
+      "name": "_elementtree.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fbce9a1190a228c59767bde785c27cc4d18ee3a1f6b46e9da042fc86f8d0def7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/_elementtree.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "CPython"
+        }
+      ],
+      "version": "3.13.13"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0631-50f3ce7a2281fd32",
+      "name": "_hashlib.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "50f3ce7a2281fd32f378f3ba5067bdd13e18ee95877db5199c6a0babdc9c516a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/_hashlib.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "CPython"
+        }
+      ],
+      "version": "3.13.13"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0632-51815b6474d4216c",
+      "name": "_lzma.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "51815b6474d4216c6a2aeaffdae5d2ff4acb7a0236254f2cfe43247022f3d781"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/_lzma.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "CPython"
+        }
+      ],
+      "version": "3.13.13"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0633-b5b5368026c33ade",
+      "name": "_queue.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b5b5368026c33ade7651fb4cf4c6c1ca7eecc9c8cdad0af007da8a3ac0e067f7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/_queue.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "CPython"
+        }
+      ],
+      "version": "3.13.13"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0634-8676f3cebd9d01c7",
+      "name": "_socket.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8676f3cebd9d01c7ad51a29b3f7ff429c0a8f6bc564cab21eb6cdaa2e26fd259"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/_socket.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "CPython"
+        }
+      ],
+      "version": "3.13.13"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0635-bb80e54f2de8aa3c",
+      "name": "_sqlite3.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bb80e54f2de8aa3cddc00a2a2f893c432d45ecd64a5c55758a4eb6d2e3007127"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/_sqlite3.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "CPython"
+        }
+      ],
+      "version": "3.13.13"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0636-0116497261edadfe",
+      "name": "_uuid.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0116497261edadfe42ba7daf367c8a9ea27a1db210c8384943c890f532e3ce72"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/_uuid.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "CPython"
+        }
+      ],
+      "version": "3.13.13"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0637-9a7255064ea14389",
+      "name": "_wmi.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9a7255064ea143895b28efea6d78e9e518bac290900aec52a6a0435c36a172fb"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/runtime3.13-64/_wmi.pyd"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "CPython"
+        }
+      ],
+      "version": "3.13.13"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0642-aa58f33f239a0fb0",
+      "name": "fontawesome4.7-webfont.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "aa58f33f239a0fb02f5c7a6c45c043d7a9ac9a093335806694ecd6d4edc0d6a8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/files/static/fonts/fontawesome4.7-webfont.ttf"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "SFNT font"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "Release asset"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0966-cab1c0a9b07df489",
+      "name": "LunaTranslator.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cab1c0a9b07df489231fd8300a4d69e951b4c7f214004bd4fb302373ca3f191a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/LunaTranslator.exe"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "LunaTranslator"
+        }
+      ],
+      "version": "12.1.4.3"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-0967-f7ec0c486469218f",
+      "name": "LunaTranslator_admin.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f7ec0c486469218f14f58e1cb24bdf94c5a8807467c231207beb94b18ac130aa"
+        }
+      ],
+      "properties": [
+        {
+          "name": "luna.audit:package-path",
+          "value": "LunaTranslator_x64/LunaTranslator_admin.exe"
+        },
+        {
+          "name": "luna.audit:format",
+          "value": "PE"
+        },
+        {
+          "name": "luna.audit:group",
+          "value": "LunaTranslator"
+        }
+      ],
+      "version": "12.1.4.3"
+    },
+    {
+      "type": "application",
+      "bom-ref": "package-1",
+      "name": "CPython",
+      "version": "3.13.13",
+      "purl": "pkg:generic/cpython@3.13.13"
+    },
+    {
+      "type": "library",
+      "bom-ref": "package-2",
+      "name": "PyQt5",
+      "version": "5.15.11",
+      "purl": "pkg:pypi/pyqt5@5.15.11"
+    },
+    {
+      "type": "library",
+      "bom-ref": "package-3",
+      "name": "PyQt5-sip",
+      "version": "12.20.1",
+      "purl": "pkg:pypi/pyqt5-sip@12.20.1"
+    },
+    {
+      "type": "library",
+      "bom-ref": "package-4",
+      "name": "PyQt5-Qt5",
+      "version": "5.15.2",
+      "purl": "pkg:pypi/pyqt5-qt5@5.15.2"
+    },
+    {
+      "type": "library",
+      "bom-ref": "package-5",
+      "name": "ONNX Runtime DirectML",
+      "version": "1.24.4",
+      "purl": "pkg:nuget/Microsoft.ML.OnnxRuntime.DirectML@1.24.4"
+    },
+    {
+      "type": "library",
+      "bom-ref": "package-6",
+      "name": "DirectML",
+      "version": "1.15.4",
+      "purl": "pkg:nuget/Microsoft.AI.DirectML@1.15.4"
+    },
+    {
+      "type": "application",
+      "bom-ref": "package-7",
+      "name": "Locale Emulator",
+      "version": "2.5.0.1"
+    },
+    {
+      "type": "application",
+      "bom-ref": "package-8",
+      "name": "Locale Remulator",
+      "version": "1.6.0"
+    },
+    {
+      "type": "application",
+      "bom-ref": "package-9",
+      "name": "NTLEA",
+      "version": "0.46"
+    },
+    {
+      "type": "library",
+      "bom-ref": "package-10",
+      "name": "libcurl",
+      "version": "8.8.0",
+      "purl": "pkg:generic/libcurl@8.8.0"
+    },
+    {
+      "type": "application",
+      "bom-ref": "package-11",
+      "name": "Magpie",
+      "version": "common/dev"
+    },
+    {
+      "type": "library",
+      "bom-ref": "package-12",
+      "name": "FluentUI3 style plugin",
+      "version": "common Qt 5.15.2"
+    },
+    {
+      "type": "library",
+      "bom-ref": "package-13",
+      "name": "OpenCV",
+      "version": "4.7.0",
+      "purl": "pkg:generic/opencv@4.7.0",
+      "properties": [
+        {
+          "name": "luna.audit:provenance",
+          "value": "CI log evidence for static MD library input; exact compiled object mapping not established"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "package-14",
+      "name": "Luna OCR pack",
+      "version": "PP-OCRv5_mobile"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "release",
+      "dependsOn": [
+        "package-1",
+        "package-2",
+        "package-3",
+        "package-4",
+        "package-5",
+        "package-6",
+        "package-7",
+        "package-8",
+        "package-9",
+        "package-10",
+        "package-11",
+        "package-12",
+        "package-13",
+        "package-14",
+        "file-0001-febb2cf1882d554c",
+        "file-0002-9d8ee8d750def93e",
+        "file-0003-97e34392e485e398",
+        "file-0004-d22bec909884e749",
+        "file-0005-af0e891cc923bd68",
+        "file-0006-c9d9b511d68ccd92",
+        "file-0007-a7cceef2750df2d5",
+        "file-0008-44c89e71fe6ddd57",
+        "file-0011-7a478bb70b468f31",
+        "file-0052-09b7aa76f7a6b46e",
+        "file-0053-2fe7dc2573de5861",
+        "file-0054-21dab61cdd739745",
+        "file-0055-fcc19bebd44574d2",
+        "file-0056-e703c1a6b31ac4d2",
+        "file-0057-ac2bfa0c5a801544",
+        "file-0058-606fa48365927a2d",
+        "file-0204-8efda0374a4b4df9",
+        "file-0205-eff52743773eb550",
+        "file-0206-59d325227321d52b",
+        "file-0207-1c6522f4d0055391",
+        "file-0208-56318c983acc3914",
+        "file-0623-5932500d09fbd725",
+        "file-0625-eb1ee979bf023247",
+        "file-0626-a14b4a42a2c6df04",
+        "file-0642-aa58f33f239a0fb0",
+        "file-0966-cab1c0a9b07df489",
+        "file-0967-f7ec0c486469218f"
+      ]
+    },
+    {
+      "ref": "package-1",
+      "dependsOn": [
+        "file-0209-b5f5732741875022",
+        "file-0210-d743b8be10631f6a",
+        "file-0620-cbc4876275178244",
+        "file-0621-6964e590037c41d6",
+        "file-0622-ddf1221851814943",
+        "file-0624-b965a80346ee95db",
+        "file-0627-1bf985b54f529a3c",
+        "file-0628-96b07339d52c74f2",
+        "file-0629-398117a6af493e34",
+        "file-0630-fbce9a1190a228c5",
+        "file-0631-50f3ce7a2281fd32",
+        "file-0632-51815b6474d4216c",
+        "file-0633-b5b5368026c33ade",
+        "file-0634-8676f3cebd9d01c7",
+        "file-0635-bb80e54f2de8aa3c",
+        "file-0636-0116497261edadfe",
+        "file-0637-9a7255064ea14389"
+      ]
+    },
+    {
+      "ref": "package-2",
+      "dependsOn": [
+        "file-0614-d6e45fd8c3b3f93f",
+        "file-0615-a9408e3b15ff3030",
+        "file-0616-273c667aaeeb15ca",
+        "file-0617-a1e97a2ab434c6ae"
+      ]
+    },
+    {
+      "ref": "package-3",
+      "dependsOn": [
+        "file-0618-dd4ac7255d496792"
+      ]
+    },
+    {
+      "ref": "package-4",
+      "dependsOn": [
+        "file-0598-8d2ff4ce9096ddcc",
+        "file-0599-5e7d2d41b8b92a88",
+        "file-0600-7348cfc6444438b8",
+        "file-0601-3788c669d4b645e5",
+        "file-0602-42dde60befcf1d9f",
+        "file-0603-36174dd4c5f37c5f",
+        "file-0604-f4a229a082d16f80",
+        "file-0605-1982a635db965230",
+        "file-0606-fb4e980cb5fafa8a",
+        "file-0607-b3498f0a10ac4cb4",
+        "file-0608-5b641dec81aec1cf",
+        "file-0609-825174429ced6b3d",
+        "file-0610-0f05969fb926a62a",
+        "file-0611-6e37acd0d357871f",
+        "file-0612-3333ba244c97264e",
+        "file-0613-d9b21182952682fe"
+      ]
+    },
+    {
+      "ref": "package-5",
+      "dependsOn": [
+        "file-0012-e7eedec6a6f26dc3"
+      ]
+    },
+    {
+      "ref": "package-6",
+      "dependsOn": [
+        "file-0009-9c9e6d822561c6c4"
+      ]
+    },
+    {
+      "ref": "package-7",
+      "dependsOn": [
+        "file-0034-6edbb48b891e3ee8",
+        "file-0036-2a81cb20b5b705d8",
+        "file-0037-82fae0f44f4ca0c9",
+        "file-0038-c79c175fdad174aa"
+      ]
+    },
+    {
+      "ref": "package-8",
+      "dependsOn": [
+        "file-0040-212e05f6edec730c",
+        "file-0041-4eac926f20bd80a0",
+        "file-0042-35d36ee18b75994e",
+        "file-0043-68ca3b16ade3cb5a"
+      ]
+    },
+    {
+      "ref": "package-9",
+      "dependsOn": [
+        "file-0044-13769785c6ff67d0",
+        "file-0045-ce2359653d52229a",
+        "file-0046-49aacc6ddc9bc3f9",
+        "file-0047-659b8414522eaf44",
+        "file-0048-21e61a92faf22c6a",
+        "file-0049-cc68f8c3311bca56",
+        "file-0050-390f8c23fe13f8b9",
+        "file-0051-8056c16b5fb104ea"
+      ]
+    },
+    {
+      "ref": "package-10",
+      "dependsOn": [
+        "file-0010-9d785e07566b4324"
+      ]
+    },
+    {
+      "ref": "package-11",
+      "dependsOn": [
+        "file-0198-553bcd60e4a8915f"
+      ]
+    },
+    {
+      "ref": "package-12",
+      "dependsOn": [
+        "file-0203-b864b04aa94ca6d8"
+      ]
+    },
+    {
+      "ref": "package-14",
+      "dependsOn": [
+        "file-0199-8d7522a27e03f497",
+        "file-0200-d1979e9f794c464c",
+        "file-0201-a96e79c6aca31e6c",
+        "file-0202-89ba7ff3401f752c"
+      ]
+    }
+  ]
+}
