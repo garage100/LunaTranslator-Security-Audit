@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "inferencePolicy": "Only the pinned English OCR model is loaded by this application. Local Windows voices are selected from the operating-system inventory. No model is downloaded at runtime.",
+  "models": [
+    {
+      "id": "eng.traineddata",
+      "purpose": "Integer English LSTM OCR for dialogue text and visible names",
+      "required": true,
+      "version": "tessdata_fast 4.1.0",
+      "internalVersion": "4.00.00alpha:eng:synth20170629",
+      "commit": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "upstream": "https://github.com/tesseract-ocr/tessdata_fast",
+      "source": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/eng.traineddata",
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "bytes": 4113088,
+      "bundlePath": "models/eng.traineddata",
+      "license": "Apache-2.0",
+      "structure": {
+        "container": "Tesseract little-endian table with 24 slots",
+        "presentSlots": [17, 18, 19, 20, 21, 22, 23],
+        "sectionBytes": [401636, 4322, 3694794, 4738, 6360, 1012, 30],
+        "sections": ["LSTM", "punctuation DAWG", "word DAWG", "number DAWG", "LSTM unicharset", "LSTM recoder", "version"],
+        "externalTensors": false,
+        "customOperators": false,
+        "legacyModelSections": false,
+        "configurationSection": false
+      },
+      "runtimeVerification": "Exactly 4113088 bytes and a matching SHA256 are checked before the same buffer is submitted to LSTM-only initialization."
+    },
+    {
+      "id": "Windows installed English OneCore and SAPI voices",
+      "purpose": "Local speech synthesis",
+      "required": true,
+      "version": "Depends on the Windows servicing build and voice pack selected by the user",
+      "sha256": null,
+      "source": "https://support.microsoft.com/windows/appendix-a-supported-languages-and-voices-4486e345-7730-53da-fcfe-55cc64300f01",
+      "license": "Windows and individual voice vendor terms",
+      "trustBoundary": "Windows servicing and installed voice policy. The app packages no voices, installs no packs and reads no voice weight files."
+    }
+  ]
+}

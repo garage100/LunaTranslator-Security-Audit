@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: GPL-3.0-only
+cmake_minimum_required(VERSION 4.5)
+project(GameVoiceOcr LANGUAGES C CXX)
+
+if(NOT IS_ABSOLUTE "${TESSERACT_SOURCE}" OR NOT IS_ABSOLUTE "${Leptonica_DIR}")
+  message(FATAL_ERROR "Use the verified absolute Tesseract and Leptonica build paths.")
+endif()
+
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+set(GRAPHICS_DISABLED ON CACHE BOOL "" FORCE)
+set(DISABLED_LEGACY_ENGINE ON CACHE BOOL "" FORCE)
+set(OPENMP_BUILD OFF CACHE BOOL "" FORCE)
+set(ENABLE_NATIVE OFF CACHE BOOL "" FORCE)
+set(BUILD_TRAINING_TOOLS OFF CACHE BOOL "" FORCE)
+set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(DISABLE_CURL ON CACHE BOOL "" FORCE)
+set(DISABLE_ARCHIVE ON CACHE BOOL "" FORCE)
+set(DISABLE_TIFF ON CACHE BOOL "" FORCE)
+set(INSTALL_CONFIGS OFF CACHE BOOL "" FORCE)
+set(ENABLE_CCACHE OFF CACHE BOOL "" FORCE)
+set(ENABLE_PRECOMPILED_HEADERS OFF CACHE BOOL "" FORCE)
+set(CMAKE_DISABLE_FIND_PACKAGE_PkgConfig ON)
+set(CMAKE_FIND_USE_PACKAGE_REGISTRY OFF)
+set(CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY OFF)
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
+add_compile_options(-O2 -ffunction-sections -fdata-sections)
+add_subdirectory("${TESSERACT_SOURCE}" tess EXCLUDE_FROM_ALL)
+
+# Upstream adds Winsock even when ScrollView is disabled. Keep it out of the
+# actual link invocation, and make accidental use of socket APIs fail the link.
+get_target_property(tess_links libtesseract LINK_LIBRARIES)
+list(REMOVE_ITEM tess_links "Ws2_32")
+set_property(TARGET libtesseract PROPERTY LINK_LIBRARIES "${tess_links}")
+get_target_property(tess_interface libtesseract INTERFACE_LINK_LIBRARIES)
+list(REMOVE_ITEM tess_interface "$<LINK_ONLY:Ws2_32>")
+set_property(TARGET libtesseract PROPERTY INTERFACE_LINK_LIBRARIES "${tess_interface}")
+
+add_library(GameVoice.Ocr SHARED Bridge.cpp)
+set_target_properties(GameVoice.Ocr PROPERTIES PREFIX "")
+target_compile_features(GameVoice.Ocr PRIVATE cxx_std_20)
+target_include_directories(GameVoice.Ocr PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/tess/include")
+target_link_libraries(GameVoice.Ocr PRIVATE libtesseract)
+target_link_options(GameVoice.Ocr PRIVATE -static -Wl,--gc-sections -Wl,--no-insert-timestamp "-Wl,-Map,${CMAKE_CURRENT_BINARY_DIR}/link-map.txt")
