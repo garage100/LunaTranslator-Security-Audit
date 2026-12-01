@@ -2,6 +2,13 @@
 using System.Collections.Concurrent;
 using GameVoice;
 
+if (args is ["--kokoro", var assets, var output, var precision, var threads])
+{
+    EngineTests.Run(assets, output, Enum.Parse<GameVoice.Neural.KokoroPrecision>(precision),
+        int.Parse(threads, System.Globalization.CultureInfo.InvariantCulture));
+    return;
+}
+
 var tests = new (string Name, Func<Task> Run)[]
 {
     ("BGRA bounds and image-change gating", ImageGate),
@@ -10,7 +17,10 @@ var tests = new (string Name, Func<Task> Run)[]
     ("Pause and sustained blank duplicate handling", Reset),
     ("Profile save, load and atomic replacement", RoundTrip),
     ("Malformed, oversized and duplicate profile rejection", InvalidProfiles),
-    ("Bounded FIFO, interrupt and drain", Queue)
+    ("Bounded FIFO, interrupt and drain", Queue),
+    ("Stale waiting dialogue replacement", ReplaceWaiting),
+    ("Version 1 profile migration and voice-specific settings", Migrate),
+    ("Explicit fallback and cancelled requests", Fallback),
 };
 foreach (var test in tests)
 {
@@ -112,6 +122,7 @@ static async Task Reset()
     await session.ObserveAsync(blank, null, profile, 3825, default);
     await session.ObserveAsync(line, null, profile, 4050, default);
     Equal("Wait.", (await session.ObserveAsync(line, null, profile, 4950, default))?.Text);
+    Equal(1, session.SceneEpoch);
 }
 
 static Task RoundTrip() => InTemporaryDirectory((path, store) =>
@@ -137,7 +148,7 @@ static Task InvalidProfiles() => InTemporaryDirectory((path, store) =>
     Throws<System.Text.Json.JsonException>(() => store.Load());
     File.WriteAllText(path, """{"Version":1,"Version":1,"Profiles":[]}""");
     Throws<InvalidDataException>(() => store.Load());
-    File.WriteAllText(path, """{"Version":2,"Profiles":[]}""");
+    File.WriteAllText(path, """{"Version":3,"Profiles":[]}""");
     Throws<InvalidDataException>(() => store.Load());
     File.WriteAllText(path, new string(' ', 2_100_000));
     Throws<InvalidDataException>(() => store.Load());
@@ -175,6 +186,79 @@ static async Task Queue()
     Equal(0, queue.Pending);
     await queue.DisposeAsync();
     Equal(false, queue.Enqueue(Request("Closed")));
+}
+
+static Task Migrate() => InTemporaryDirectory((path, store) =>
+{
+    File.WriteAllText(path, """
+        {"Version":1,"Profiles":[{"Name":"Legacy game","WindowTitle":"Window title","Rate":-2,"Volume":63,
+        "Fallback":"Narrator","Voices":{"Female":"OneCore:legacy","Male":"SAPI:legacy"},
+        "Characters":[{"Name":"Captain","Role":"Female","Aliases":["Cap"]}]}]}
+        """);
+    var profiles = store.Load();
+    var profile = profiles.Single();
+    Equal("Legacy game", profile.Name);
+    Equal("Window title", profile.WindowTitle);
+    Equal(-2, profile.Rate);
+    Equal(63, profile.Volume);
+    Equal(2, profile.KokoroThreads);
+    Equal("OneCore:legacy", profile.Voices[VoiceRole.Female]);
+    Equal(VoiceRole.Narrator, profile.Fallback);
+    Equal(VoiceRole.Female, profile.Find("Cap")!.Role);
+    profile.SetCharacter("Captain", VoiceRole.Female, ["Cap"], "kokoro:bf_emma", 3, 54);
+    store.Save(profiles);
+    var restored = store.Load().Single();
+    Equal("kokoro:bf_emma", restored.Find("Cap")!.VoiceId);
+    Equal(3, restored.Find("Cap")!.Rate);
+    Equal(54, restored.Find("Cap")!.Volume);
+    Equal("SAPI:legacy", restored.Voices[VoiceRole.Male]);
+    Equal("OneCore:legacy", restored.LegacyVoices[VoiceRole.Female]);
+    Equal(false, restored.Interrupt);
+});
+
+static async Task ReplaceWaiting()
+{
+    var player = new MockSpeech();
+    await using var queue = new SpeechQueue(player, _ => { });
+    queue.Enqueue(new SpeechRequest("First", null, 0, 80));
+    await player.Started.WaitAsync(TimeSpan.FromSeconds(3));
+    queue.Enqueue(new SpeechRequest("Stale scene", null, 0, 80));
+    queue.Enqueue(new SpeechRequest("Replacement", null, 0, 80), replaceWaiting: true);
+    Equal(1, queue.Pending);
+    queue.Enqueue(new SpeechRequest("Replacement", null, 0, 80), interrupt: true);
+    await player.Replacement.WaitAsync(TimeSpan.FromSeconds(3));
+    Equal("First|Replacement", string.Join("|", player.Played));
+}
+
+static async Task Fallback()
+{
+    var alternate = new CountingSpeech();
+    var log = new List<string>();
+    var failing = new CountingSpeech(true);
+    var engine = new FallbackSpeech(failing, alternate, log.Add);
+    var request = new SpeechRequest("Speak locally", "kokoro:bf_emma", 0, 80);
+    await engine.SpeakAsync(request, default);
+    Equal(1, failing.Calls);
+    Equal(1, alternate.Calls);
+    Equal(true, log.Single().Contains("local SAPI fallback"));
+    using var cts = new CancellationTokenSource();
+    cts.Cancel();
+    try { await engine.SpeakAsync(request, cts.Token); }
+    catch (OperationCanceledException) { }
+    Equal(1, alternate.Calls);
+    await new FallbackSpeech(new CountingSpeech(), alternate, log.Add).SpeakAsync(request, default);
+    Equal(1, alternate.Calls);
+}
+
+sealed class CountingSpeech(bool fail = false) : ILocalSpeech
+{
+    public int Calls { get; private set; }
+    public Task SpeakAsync(SpeechRequest request, CancellationToken token)
+    {
+        Calls++;
+        if (fail) throw new InvalidDataException("Model hash mismatch.");
+        return Task.CompletedTask;
+    }
 }
 
 sealed class MockOcr(params (byte Marker, string Result)[] values) : ITextRecognizer

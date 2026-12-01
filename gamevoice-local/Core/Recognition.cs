@@ -35,6 +35,7 @@ public sealed class RecognitionSession(ITextRecognizer recognizer)
     public int OcrCalls { get; private set; }
     public string LatestText { get; private set; } = "";
     public string LatestSpeaker => currentSpeaker;
+    public int SceneEpoch => stabilizer.SceneEpoch;
 
     public async ValueTask<Dialogue?> ObserveAsync(PixelFrame frame, PixelFrame? speaker,
         Profile profile, long now, CancellationToken token)
@@ -83,6 +84,7 @@ internal sealed class TextStabilizer
     private long blankSince = -1;
     private long lastReading = -1;
     private bool pending;
+    public int SceneEpoch { get; private set; }
 
     public bool NeedsConfirmation(long now, int dwell) =>
         (pending && now - candidateSince >= dwell || blankSince >= 0 && now - blankSince >= dwell) &&
@@ -98,6 +100,7 @@ internal sealed class TextStabilizer
             if (blankSince < 0) blankSince = now;
             if (now - blankSince >= profile.StabilizationMs)
             {
+                if (previouslySpoken.Length > 0) SceneEpoch++;
                 previouslySpoken = "";
                 previouslySpokenSpeaker = "";
                 blankSince = -1;

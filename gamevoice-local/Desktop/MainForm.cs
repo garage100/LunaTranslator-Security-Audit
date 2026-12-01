@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 using System.Diagnostics;
 using GameVoice;
+using GameVoice.Neural;
 
 namespace GameVoice.Desktop;
 
@@ -15,6 +16,15 @@ internal sealed class MainForm : Form
     private readonly ComboBox windowsBox = Combo(360);
     private readonly ComboBox fallback = Combo(130);
     private readonly ComboBox previewRole = Combo(120);
+    private readonly ComboBox characterVoice = Combo(330);
+    private readonly ComboBox characterRole = Combo(125);
+    private readonly ComboBox sapiVoice = Combo(330);
+    private readonly NumericUpDown cpuThreads = Number(1, 4, 1);
+    private readonly TextBox previewText = Entry(390);
+    private readonly CheckBox customRate = new() { Text = "Override speed", AutoSize = true };
+    private readonly CheckBox customVolume = new() { Text = "Override volume", AutoSize = true };
+    private readonly NumericUpDown characterRate = Number(-5, 5, 1);
+    private readonly NumericUpDown characterVolume = Number(0, 100, 5);
     private readonly Dictionary<VoiceRole, ComboBox> voices = new();
     private readonly NumericUpDown dwell = Number(350, 3000, 50);
     private readonly NumericUpDown rate = Number(-5, 5, 1);
@@ -33,6 +43,7 @@ internal sealed class MainForm : Form
     private readonly Stopwatch time = Stopwatch.StartNew();
     private readonly ProfileStore store;
     private readonly SpeechQueue speech;
+    private readonly KokoroSpeech kokoro;
     private readonly IReadOnlyList<InstalledVoice> installed;
     private readonly List<int> registered = [];
     private readonly List<Profile> profiles;
@@ -43,6 +54,7 @@ internal sealed class MainForm : Form
     private TesseractOcr? ocr;
     private GameWindow? target;
     private Dialogue? spoken;
+    private string lastKnownSpeaker = "";
     private Profile Current => profiles[Math.Max(0, profilesBox.SelectedIndex)];
     private int frames;
 
@@ -56,7 +68,8 @@ internal sealed class MainForm : Form
         BackColor = Back;
         ForeColor = Fore;
         store = new ProfileStore(settings);
-        speech = new SpeechQueue(new WindowsSpeech(), Log);
+        kokoro = new KokoroSpeech(Log);
+        speech = new SpeechQueue(new FallbackSpeech(kokoro, new WindowsSpeech(), ReportSpeechFallback), Log);
         installed = WindowsSpeech.Voices();
         try { profiles = store.Load(); }
         catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or System.Text.Json.JsonException)
@@ -71,7 +84,7 @@ internal sealed class MainForm : Form
         FormClosing += CloseAfterSpeech;
         Shown += (_, _) =>
         {
-            Log($"Available English voices: {installed.Count}");
+            Log($"English Kokoro voices: {KokoroCatalog.Voices.Count}. Installed Microsoft SAPI fallbacks: {installed.Count}.");
             if (!overwriteAllowed) Log("Settings could not be read. The existing file is preserved and this session will not save.");
         };
     }
@@ -114,8 +127,8 @@ internal sealed class MainForm : Form
         foreach (var role in Roles)
         {
             var box = Combo(320);
-            box.Items.Add("Automatic installed voice");
-            foreach (var item in installed) box.Items.Add(item);
+            box.Items.Add("Automatic Kokoro voice");
+            box.Items.AddRange(KokoroCatalog.Voices.Cast<object>().ToArray());
             voices.Add(role, box);
             voiceRows.Controls.Add(Row(Caption(role + " voice"), box));
         }
@@ -123,18 +136,29 @@ internal sealed class MainForm : Form
         previewRole.Items.AddRange(Roles.Cast<object>().ToArray());
         previewRole.SelectedIndex = 2;
         voiceRows.Controls.Add(Row(Caption("Unmapped speaker"), fallback, Caption("Speed"), rate, Caption("Volume %"), volume));
-        voiceRows.Controls.Add(Row(interrupt, hotkeys));
+        voiceRows.Controls.Add(Row(Caption("Kokoro CPU threads"), cpuThreads, interrupt, hotkeys));
+        sapiVoice.Items.Add("Automatic Microsoft SAPI fallback");
+        sapiVoice.Items.AddRange(installed.Cast<object>().ToArray());
+        voiceRows.Controls.Add(Row(Caption("SAPI fallback"), sapiVoice));
+        previewText.MaxLength = 320;
+        voiceRows.Controls.Add(Row(Caption("Preview text"), previewText));
         voiceRows.Controls.Add(Row(previewRole, Button("Preview voice", Preview), Button("Stop / clear speech", speech.Stop),
             Button("Save settings", SaveSettings)));
 
         var peopleRows = Rows(people);
         peopleRows.Controls.Add(Row(Caption("Saved speaker"), mappings, Button("Edit saved speaker", EditMapping),
             Button("Remove saved speaker", RemoveMapping)));
-        peopleRows.Controls.Add(Row(Caption("Speaker name"), name, Button("Use detected name", () => name.Text = recognition?.LatestSpeaker ?? "")));
+        peopleRows.Controls.Add(Row(Caption("Speaker name"), name, Button("Use detected name", () => name.Text = lastKnownSpeaker)));
         peopleRows.Controls.Add(Row(Caption("Aliases separated by |"), aliases));
-        peopleRows.Controls.Add(Row(Button("Save Male", () => Assign(VoiceRole.Male, false)),
-            Button("Save Female", () => Assign(VoiceRole.Female, false)),
-            Button("Save Narrator", () => Assign(VoiceRole.Narrator, false))));
+        characterRole.Items.AddRange(Roles.Take(3).Cast<object>().ToArray());
+        characterVoice.Items.Add("Use role default");
+        characterVoice.Items.AddRange(KokoroCatalog.Voices.Cast<object>().ToArray());
+        customRate.CheckedChanged += (_, _) => characterRate.Enabled = customRate.Checked;
+        customVolume.CheckedChanged += (_, _) => characterVolume.Enabled = customVolume.Checked;
+        peopleRows.Controls.Add(Row(Caption("Kokoro voice"), characterVoice));
+        peopleRows.Controls.Add(Row(Caption("Role preset"), characterRole, customRate, characterRate, customVolume, characterVolume));
+        peopleRows.Controls.Add(Row(Button("Save mapping", SaveCharacter, true),
+            Button("Preview character", PreviewCharacter), Button("Stop / clear speech", speech.Stop)));
         peopleRows.Controls.Add(Row(Caption("Optional hotkeys: Ctrl+Alt+Shift+1 / 2 / 3 assign Male / Female / Narrator.")));
         peopleRows.Controls.Add(Row(Caption("Hotkeys revise the last detected line and save the role when a speaker name is visible.")));
 
@@ -221,6 +245,14 @@ internal sealed class MainForm : Form
         rate.Value = profile.Rate;
         volume.Value = profile.Volume;
         dwell.Value = profile.StabilizationMs;
+        cpuThreads.Value = profile.KokoroThreads;
+        previewText.Text = profile.PreviewText;
+        sapiVoice.SelectedIndex = 0;
+        if (profile.SapiFallbackVoiceId is { } fallbackVoice)
+        {
+            var selectedSapi = installed.FirstOrDefault(item => item.Id == fallbackVoice);
+            if (selectedSapi is not null) sapiVoice.SelectedItem = selectedSapi;
+        }
         fallback.SelectedItem = profile.Fallback;
         interrupt.Checked = profile.Interrupt;
         hotkeys.Checked = profile.Hotkeys;
@@ -229,7 +261,7 @@ internal sealed class MainForm : Form
             pair.Value.SelectedIndex = 0;
             if (profile.Voices.TryGetValue(pair.Key, out var id))
             {
-                var voice = installed.FirstOrDefault(item => item.Id == id);
+                var voice = KokoroCatalog.Find(id);
                 if (voice is not null) pair.Value.SelectedItem = voice;
             }
         }
@@ -238,6 +270,10 @@ internal sealed class MainForm : Form
         UpdateMappings();
         name.Clear();
         aliases.Clear();
+        characterVoice.SelectedIndex = 0;
+        characterRole.SelectedItem = VoiceRole.Narrator;
+        customRate.Checked = customVolume.Checked = false;
+        characterRate.Enabled = characterVolume.Enabled = false;
         updating = false;
     }
 
@@ -311,14 +347,22 @@ internal sealed class MainForm : Form
         profile.Rate = (int)rate.Value;
         profile.Volume = (int)volume.Value;
         profile.StabilizationMs = (int)dwell.Value;
+        profile.KokoroThreads = (int)cpuThreads.Value;
+        if (string.IsNullOrWhiteSpace(previewText.Text))
+        {
+            SetStatus("Enter preview text before saving settings.");
+            return;
+        }
+        profile.PreviewText = previewText.Text;
         profile.Fallback = fallback.SelectedItem is VoiceRole selected ? selected : VoiceRole.Narrator;
         profile.Interrupt = interrupt.Checked;
         profile.Hotkeys = hotkeys.Checked;
         foreach (var pair in voices)
         {
-            if (pair.Value.SelectedItem is InstalledVoice voice) profile.Voices[pair.Key] = voice.Id;
-            else profile.Voices.Remove(pair.Key);
+            if (pair.Value.SelectedItem is KokoroVoice voice) profile.Voices[pair.Key] = voice.Id;
+            else if (KokoroCatalog.Find(profile.Voices.GetValueOrDefault(pair.Key)) is not null) profile.Voices.Remove(pair.Key);
         }
+        profile.SapiFallbackVoiceId = (sapiVoice.SelectedItem as InstalledVoice)?.Id;
         if (Persist()) SetStatus("Settings saved.");
         if (run is not null) ConfigureHotkeys();
     }
@@ -427,6 +471,7 @@ internal sealed class MainForm : Form
         ConfigureHotkeys();
         recognition = null;
         spoken = null;
+        lastKnownSpeaker = "";
         target = null;
         speech.Stop();
         latest.Clear();
@@ -454,6 +499,7 @@ internal sealed class MainForm : Form
                 return;
             }
             frames++;
+            var scene = engine.SceneEpoch;
             var line = await engine.ObserveAsync(frame.Value.Dialogue, frame.Value.Speaker, profile, time.ElapsedMilliseconds, token);
             token.ThrowIfCancellationRequested();
             if (!WindowCapture.IsForeground(window))
@@ -463,10 +509,18 @@ internal sealed class MainForm : Form
             }
             if (paused || frames == 1) SetStatus("Watching selected regions.");
             paused = false;
+            if (scene != engine.SceneEpoch)
+            {
+                speech.Stop();
+                spoken = null;
+                Log("Dialogue cleared. Stopped prior scene audio.");
+            }
+            if (engine.LatestSpeaker.Length > 0) lastKnownSpeaker = engine.LatestSpeaker;
             if (line is not null)
             {
                 spoken = line;
-                if (!speech.Enqueue(Request(line.Text, line.Role), profile.Interrupt)) Log("Queue full. New line dropped.");
+                if (!speech.Enqueue(Request(line.Text, line.Role, profile.Find(line.Speaker)), profile.Interrupt, replaceWaiting: true))
+                    Log("Speech queue unavailable.");
                 else Log("Stabilized dialogue queued");
             }
             var display = engine.LatestSpeaker.Length > 0 ? $"{engine.LatestSpeaker}\r\n{engine.LatestText}" : engine.LatestText;
@@ -514,20 +568,49 @@ internal sealed class MainForm : Form
         catch (Exception error) when (IsOcrSetupError(error)) { Log($"OCR check failed ({error.GetType().Name})"); }
     }
 
-    private SpeechRequest Request(string text, VoiceRole role)
+    private KokoroVoice RoleVoice(VoiceRole role) => voices[role].SelectedItem as KokoroVoice ??
+        KokoroCatalog.Find(role switch
+        {
+            VoiceRole.Male => "kokoro:am_michael",
+            VoiceRole.Female => "kokoro:af_bella",
+            VoiceRole.Narrator => "kokoro:bf_emma",
+            _ => KokoroCatalog.DefaultVoice
+        }) ?? throw new InvalidOperationException("Missing Kokoro default voice.");
+
+    private SpeechRequest Request(string text, VoiceRole role, CharacterVoice? character = null)
     {
-        var voice = voices[role].SelectedItem as InstalledVoice ??
-            installed.FirstOrDefault(item => item.OneCore && item.Role == role) ??
-            installed.FirstOrDefault(item => item.Role == role) ??
-            installed.FirstOrDefault(item => item.OneCore) ?? installed.FirstOrDefault();
-        return new SpeechRequest(text, voice?.Id, (int)rate.Value, (int)volume.Value);
+        var id = KokoroCatalog.Find(character?.VoiceId)?.Id ?? RoleVoice(role).Id;
+        var fallbackId = (sapiVoice.SelectedItem as InstalledVoice)?.Id ??
+            Current.LegacyVoices.GetValueOrDefault(role) ?? Current.Voices.GetValueOrDefault(role);
+        return new SpeechRequest(text, id, character?.Rate ?? (int)rate.Value,
+            character?.Volume ?? (int)volume.Value, (int)cpuThreads.Value, fallbackId, role);
     }
 
     private void Preview()
     {
-        if (previewRole.SelectedItem is VoiceRole role)
-            speech.Enqueue(Request("This is a preview of the selected English voice.", role), interrupt: true);
+        if (previewRole.SelectedItem is VoiceRole role) PreviewRequest(role, null);
     }
+
+    private void PreviewCharacter()
+    {
+        if (characterRole.SelectedItem is not VoiceRole role) return;
+        PreviewRequest(role, EditingCharacter(role));
+    }
+
+    private void PreviewRequest(VoiceRole role, CharacterVoice? character)
+    {
+        if (string.IsNullOrWhiteSpace(previewText.Text))
+        {
+            SetStatus("Enter text to preview.");
+            return;
+        }
+        speech.Enqueue(Request(previewText.Text, role, character), interrupt: true);
+    }
+
+    private CharacterVoice EditingCharacter(VoiceRole role) => new(name.Text, role,
+        aliases.Text.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries),
+        (characterVoice.SelectedItem as KokoroVoice)?.Id, customRate.Checked ? (int)characterRate.Value : null,
+        customVolume.Checked ? (int)characterVolume.Value : null);
 
     private void UpdateMappings()
     {
@@ -540,7 +623,15 @@ internal sealed class MainForm : Form
         if (mappings.SelectedItem is not string label || Current.Find(label) is not { } character) return;
         name.Text = character.Name;
         aliases.Text = string.Join(" | ", character.Aliases);
-        SetStatus($"{character.Name} is assigned to {character.Role}.");
+        characterRole.SelectedItem = character.Role;
+        var selected = KokoroCatalog.Find(character.VoiceId);
+        if (selected is null) characterVoice.SelectedIndex = 0;
+        else characterVoice.SelectedItem = selected;
+        customRate.Checked = character.Rate is not null;
+        customVolume.Checked = character.Volume is not null;
+        characterRate.Value = character.Rate ?? Current.Rate;
+        characterVolume.Value = character.Volume ?? Current.Volume;
+        SetStatus($"{character.Name} · {(selected ?? RoleVoice(character.Role)).Name}");
     }
 
     private void RemoveMapping()
@@ -551,28 +642,38 @@ internal sealed class MainForm : Form
         if (Persist()) SetStatus("Character mapping removed.");
     }
 
-    private void Assign(VoiceRole role, bool fromHotkey)
+    private void SaveCharacter()
     {
-        var label = fromHotkey ? spoken?.Speaker : name.Text;
-        if (string.IsNullOrWhiteSpace(label) && !fromHotkey)
+        if (characterRole.SelectedItem is not VoiceRole role) return;
+        if (string.IsNullOrWhiteSpace(name.Text))
         {
             SetStatus("Enter a speaker name to save a mapping.");
             return;
         }
         try
         {
-            if (!string.IsNullOrWhiteSpace(label))
+            var entry = EditingCharacter(role);
+            Current.SetCharacter(entry.Name, role, entry.Aliases, entry.VoiceId, entry.Rate, entry.Volume);
+            UpdateMappings();
+            if (Persist()) SetStatus($"Voice saved for {entry.Name}.");
+        }
+        catch (InvalidDataException error) { SetStatus(error.Message); }
+    }
+
+    private void CorrectLastLine(VoiceRole role)
+    {
+        if (spoken is not { } line) return;
+        try
+        {
+            var entry = Current.Find(line.Speaker);
+            if (!string.IsNullOrWhiteSpace(line.Speaker))
             {
-                Current.SetCharacter(label, role, fromHotkey ? null :
-                    aliases.Text.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+                Current.SetCharacter(line.Speaker, role, entry?.Aliases ?? [], RoleVoice(role).Id, entry?.Rate, entry?.Volume);
                 UpdateMappings();
-                if (Persist()) SetStatus($"Character voice saved as {role}.");
+                if (Persist()) SetStatus($"Character voice corrected to {RoleVoice(role).Name}.");
             }
-            if (fromHotkey && spoken is { } line)
-            {
-                speech.Enqueue(Request(line.Text, role), interrupt: true);
-                Log("Last line replayed with a corrected voice");
-            }
+            speech.Enqueue(Request(line.Text, role, Current.Find(line.Speaker)), interrupt: true);
+            Log("Last line replayed with a corrected voice");
         }
         catch (InvalidDataException error) { SetStatus(error.Message); }
     }
@@ -597,11 +698,19 @@ internal sealed class MainForm : Form
         var id = (int)message.WParam;
         if (message.Msg == 0x0312 && registered.Contains(id) && run is not null &&
             !paused && target is not null && WindowCapture.IsForeground(target))
-            Assign(Roles[id - 1], true);
+            CorrectLastLine(Roles[id - 1]);
         base.WndProc(ref message);
     }
 
     private void SetStatus(string value) => status.Text = value;
+
+    private void ReportSpeechFallback(string value)
+    {
+        Log(value);
+        if (closing || IsDisposed || !IsHandleCreated) return;
+        try { BeginInvoke(() => { if (!closing) SetStatus(value); }); }
+        catch (InvalidOperationException) { }
+    }
 
     private void Log(string message)
     {
@@ -627,6 +736,7 @@ internal sealed class MainForm : Form
         StopMonitoring();
         timer.Dispose();
         await speech.DisposeAsync();
+        kokoro.Dispose();
         if (ocr is { } localOcr) await Task.Run(localOcr.Dispose);
         closed = true;
         Close();

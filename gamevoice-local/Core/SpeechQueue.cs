@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 namespace GameVoice;
 
-public sealed record SpeechRequest(string Text, string? VoiceId, int Rate, int Volume);
+public sealed record SpeechRequest(string Text, string? VoiceId, int Rate, int Volume,
+    int CpuThreads = 2, string? SapiVoiceId = null, VoiceRole Role = VoiceRole.Unknown);
 
 public interface ILocalSpeech
 {
@@ -19,18 +20,15 @@ public sealed class SpeechQueue(ILocalSpeech engine, Action<string> report) : IA
 
     public int Pending { get { lock (gate) return pending.Count; } }
 
-    public bool Enqueue(SpeechRequest request, bool interrupt = false)
+    public bool Enqueue(SpeechRequest request, bool interrupt = false, bool replaceWaiting = false)
     {
         if (request.Text.Length is < 1 or > 1600 || request.Rate is < -5 or > 5 ||
-            request.Volume is < 0 or > 100) throw new ArgumentException("Invalid speech request.");
+            request.Volume is < 0 or > 100 || request.CpuThreads is < 1 or > 4) throw new ArgumentException("Invalid speech request.");
         lock (gate)
         {
             if (disposed) return false;
-            if (interrupt)
-            {
-                pending.Clear();
-                active?.Cancel();
-            }
+            if (interrupt || replaceWaiting) pending.Clear();
+            if (interrupt) active?.Cancel();
             if (pending.Count >= Capacity) return false;
             pending.Enqueue(request);
             worker ??= Task.Run(Drain);

@@ -1,13 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 using GameVoice;
-using Windows.Media.Core;
-using Windows.Media.Playback;
-using OneCore = Windows.Media.SpeechSynthesis;
+using GameVoice.Neural;
 using Sapi = System.Speech.Synthesis;
 
 namespace GameVoice.Desktop;
 
-internal sealed record InstalledVoice(string Id, string Label, VoiceRole Role, bool OneCore)
+internal sealed record InstalledVoice(string Id, string Label, VoiceRole Role)
 {
     public override string ToString() => Label;
 }
@@ -19,18 +17,8 @@ internal sealed class WindowsSpeech : ILocalSpeech
         var voices = new List<InstalledVoice>();
         try
         {
-            foreach (var voice in OneCore.SpeechSynthesizer.AllVoices.Where(voice => IsEnglish(voice.Language)))
-            {
-                var role = voice.Gender == OneCore.VoiceGender.Male ? VoiceRole.Male : VoiceRole.Female;
-                voices.Add(new InstalledVoice("OneCore:" + voice.Id, $"{voice.DisplayName} · Windows",
-                    role, true));
-            }
-        }
-        catch (Exception error) when (IsEngineFailure(error)) { }
-        try
-        {
             using var sapi = new Sapi.SpeechSynthesizer();
-            foreach (var voice in sapi.GetInstalledVoices().Where(voice => voice.Enabled && IsEnglish(voice.VoiceInfo.Culture.Name) && IsMicrosoft(voice.VoiceInfo)))
+            foreach (var voice in sapi.GetInstalledVoices().Where(voice => voice.Enabled && IsMicrosoftEnglish(voice.VoiceInfo)))
             {
                 var info = voice.VoiceInfo;
                 var role = info.Gender switch
@@ -39,73 +27,29 @@ internal sealed class WindowsSpeech : ILocalSpeech
                     Sapi.VoiceGender.Female => VoiceRole.Female,
                     _ => VoiceRole.Narrator
                 };
-                voices.Add(new InstalledVoice("SAPI:" + info.Id, $"{info.Name} · SAPI", role, false));
+                voices.Add(new InstalledVoice("SAPI:" + info.Id, $"{info.Name} · {info.Culture.Name} · Windows SAPI", role));
             }
         }
-        catch (Exception error) when (IsEngineFailure(error)) { }
+        catch (Exception error) when (error is InvalidOperationException or NotSupportedException or
+            System.Runtime.InteropServices.COMException or ArgumentException or UnauthorizedAccessException) { }
         return voices;
     }
 
-    private static bool IsMicrosoft(Sapi.VoiceInfo info) =>
+    private static bool IsMicrosoftEnglish(Sapi.VoiceInfo info) =>
+        info.Culture.TwoLetterISOLanguageName == "en" &&
         info.AdditionalInfo.TryGetValue("Vendor", out var vendor) &&
         string.Equals(vendor, "Microsoft", StringComparison.OrdinalIgnoreCase);
 
-    private static bool IsEnglish(string value) =>
-        string.Equals(value, "en", StringComparison.OrdinalIgnoreCase) ||
-        value.StartsWith("en-", StringComparison.OrdinalIgnoreCase);
-
-    private static bool IsEngineFailure(Exception error) =>
-        error is InvalidOperationException or NotSupportedException or System.Runtime.InteropServices.COMException
-            or ArgumentException or UnauthorizedAccessException;
-
     public async Task SpeakAsync(SpeechRequest request, CancellationToken token)
     {
-        var voices = Voices();
-        var requested = voices.FirstOrDefault(voice => voice.Id == request.VoiceId);
-        var primary = requested ?? voices.FirstOrDefault(voice => voice.OneCore) ?? voices.FirstOrDefault();
-        if (primary is null) throw new InvalidOperationException("No installed English speech voice.");
-        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
-        timeout.CancelAfter(TimeSpan.FromSeconds(180));
-        if (primary.OneCore)
-        {
-            try
-            {
-                await SpeakOneCore(primary.Id, request, timeout.Token);
-                return;
-            }
-            catch (Exception error) when (IsEngineFailure(error) && !timeout.IsCancellationRequested)
-            {
-                primary = voices.FirstOrDefault(voice => !voice.OneCore && voice.Role == primary.Role) ??
-                    voices.FirstOrDefault(voice => !voice.OneCore) ?? throw new InvalidOperationException("Windows voice failed and no local SAPI fallback is installed.", error);
-            }
-        }
-        await SpeakSapi(primary.Id, request, timeout.Token);
-    }
-
-    private static async Task SpeakOneCore(string id, SpeechRequest request, CancellationToken token)
-    {
         token.ThrowIfCancellationRequested();
-        using var synth = new OneCore.SpeechSynthesizer();
-        synth.Voice = OneCore.SpeechSynthesizer.AllVoices.First(voice => "OneCore:" + voice.Id == id);
-        synth.Options.SpeakingRate = 1 + request.Rate * 0.09;
-        using var stream = await synth.SynthesizeTextToStreamAsync(request.Text).AsTask(token);
-        token.ThrowIfCancellationRequested();
-        using var source = MediaSource.CreateFromStream(stream, stream.ContentType);
-        using var player = new MediaPlayer { Volume = request.Volume / 100.0 };
-        var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        player.MediaEnded += (_, _) => completion.TrySetResult();
-        player.MediaFailed += (_, _) => completion.TrySetException(new InvalidOperationException("Local audio playback failed."));
-        player.Source = source;
-        player.Play();
-        try { await completion.Task.WaitAsync(token); }
-        finally { player.Pause(); player.Source = null; }
-    }
-
-    private static async Task SpeakSapi(string id, SpeechRequest request, CancellationToken token)
-    {
-        token.ThrowIfCancellationRequested();
+        var inventory = Voices();
+        var selected = inventory.FirstOrDefault(voice => voice.Id == request.SapiVoiceId) ??
+            inventory.FirstOrDefault(voice => voice.Role == request.Role) ?? inventory.FirstOrDefault();
+        if (selected is null) throw new InvalidOperationException("No installed Microsoft English SAPI fallback.");
         using var synth = new Sapi.SpeechSynthesizer();
-        var voice = synth.GetInstalledVoices().First(item => item.Enabled && IsMicrosoft(item.VoiceInfo) && "SAPI:" + item.VoiceInfo.Id == id);
+        var voice = synth.GetInstalledVoices().First(item => item.Enabled && IsMicrosoftEnglish(item.VoiceInfo)
+            && "SAPI:" + item.VoiceInfo.Id == selected.Id);
         synth.SelectVoice(voice.VoiceInfo.Name);
         synth.SetOutputToDefaultAudioDevice();
         synth.Rate = request.Rate;
@@ -118,7 +62,47 @@ internal sealed class WindowsSpeech : ILocalSpeech
             else completion.TrySetResult();
         };
         synth.SpeakAsync(request.Text);
-        try { await completion.Task.WaitAsync(token); }
-        finally { if (token.IsCancellationRequested) synth.SpeakAsyncCancelAll(); }
+        try { await completion.Task.WaitAsync(TimeSpan.FromMinutes(3), token); }
+        finally { if (!completion.Task.IsCompleted) synth.SpeakAsyncCancelAll(); }
     }
+}
+
+internal sealed class KokoroSpeech(Action<string> report) : ILocalSpeech, IDisposable
+{
+    private KokoroEngine? engine;
+    private int threads;
+    private bool unavailable;
+
+    public Task SpeakAsync(SpeechRequest request, CancellationToken token)
+    {
+        // SpeechQueue owns the single worker. A cancelled in-flight native call
+        // returns before another request begins, and its audio is discarded.
+        token.ThrowIfCancellationRequested();
+        if (request.Volume == 0) return Task.CompletedTask;
+        if (unavailable) throw new InvalidOperationException("Kokoro initialization previously failed.");
+        var id = request.VoiceId ?? KokoroCatalog.DefaultVoice;
+        if (engine is null || threads != request.CpuThreads)
+        {
+            engine?.Dispose();
+            engine = null;
+            try
+            {
+                report("Loading local Kokoro weights");
+                var root = AppContext.BaseDirectory;
+                var precision = File.Exists(Path.Combine(root, "kokoro", "model.onnx"))
+                    ? KokoroPrecision.Float32 : KokoroPrecision.Int8;
+                engine = new KokoroEngine(root, request.CpuThreads, precision);
+                threads = request.CpuThreads;
+                report("Kokoro weights verified and loaded");
+            }
+            catch { unavailable = true; throw; }
+        }
+        token.ThrowIfCancellationRequested();
+        var pcm = engine.Synthesize(request.Text, id, 1 + request.Rate * 0.09f, token);
+        token.ThrowIfCancellationRequested();
+        WinMmPlayback.Play(KokoroEngine.ToWave(pcm, request.Volume), token);
+        return Task.CompletedTask;
+    }
+
+    public void Dispose() => engine?.Dispose();
 }

@@ -16,7 +16,8 @@ public sealed record Region(double X, double Y, double Width, double Height)
         X + Width <= 1.000000001 && Y + Height <= 1.000000001;
 }
 
-public sealed record CharacterVoice(string Name, VoiceRole Role, string[] Aliases);
+public sealed record CharacterVoice(string Name, VoiceRole Role, string[] Aliases,
+    string? VoiceId = null, int? Rate = null, int? Volume = null);
 
 public sealed class Profile
 {
@@ -25,13 +26,17 @@ public sealed class Profile
     public Region? Dialogue { get; set; }
     public Region? Speaker { get; set; }
     public Region? Portrait { get; set; }
-    public VoiceRole Fallback { get; set; } = VoiceRole.Narrator;
+    public VoiceRole Fallback { get; set; } = VoiceRole.Unknown;
     public Dictionary<VoiceRole, string> Voices { get; set; } = [];
+    public Dictionary<VoiceRole, string> LegacyVoices { get; set; } = [];
     public List<CharacterVoice> Characters { get; set; } = [];
     public int Rate { get; set; }
     public int Volume { get; set; } = 80;
-    public bool Interrupt { get; set; }
+    public bool Interrupt { get; set; } = true;
     public bool Hotkeys { get; set; }
+    public string? SapiFallbackVoiceId { get; set; }
+    public int KokoroThreads { get; set; } = 2;
+    public string PreviewText { get; set; } = "Listen carefully. I heard footsteps beyond the gate.";
     public int StabilizationMs { get; set; } = 850;
 
     public static string Normalize(string? input) =>
@@ -50,9 +55,16 @@ public sealed class Profile
 
     public void SetCharacter(string name, VoiceRole role, string[]? aliases = null)
     {
+        var existing = Find(name);
+        SetCharacter(name, role, aliases ?? existing?.Aliases ?? [], existing?.VoiceId,
+            existing?.Rate, existing?.Volume);
+    }
+
+    public void SetCharacter(string name, VoiceRole role, string[] aliases, string? voiceId, int? rate, int? volume)
+    {
         name = Normalize(name);
         var existing = Find(name);
-        var next = new CharacterVoice(existing?.Name ?? name, role, aliases ?? existing?.Aliases ?? []);
+        var next = new CharacterVoice(existing?.Name ?? name, role, aliases, voiceId, rate, volume);
         var index = existing is null ? Characters.Count : Characters.IndexOf(existing);
         var replacement = new List<CharacterVoice>(Characters);
         if (index == replacement.Count) replacement.Add(next);
@@ -69,13 +81,23 @@ public sealed class Profile
         if (new[] { Dialogue, Speaker, Portrait }.Any(roi => roi is not null && !roi.IsValid))
             throw new InvalidDataException("Invalid capture region.");
         if (!Enum.IsDefined(Fallback) || Rate is < -5 or > 5 || Volume is < 0 or > 100 ||
-            StabilizationMs is < 350 or > 3000)
+            StabilizationMs is < 350 or > 3000 || KokoroThreads is < 1 or > 4 ||
+            string.IsNullOrWhiteSpace(PreviewText) || PreviewText.Length > 320 || PreviewText.Any(char.IsControl))
             throw new InvalidDataException("Voice or timing settings are out of range.");
-        if (Voices is null || Voices.Count > 4 || Voices.Any(pair =>
+        if (SapiFallbackVoiceId is { } fallback && (fallback.Length is < 6 or > 512 ||
+            !fallback.StartsWith("SAPI:", StringComparison.Ordinal) || fallback.Any(char.IsControl)))
+            throw new InvalidDataException("Invalid SAPI fallback voice.");
+        ValidateVoiceMap(Voices);
+        ValidateVoiceMap(LegacyVoices);
+        ValidateCharacters(Characters);
+    }
+
+    private static void ValidateVoiceMap(Dictionary<VoiceRole, string>? map)
+    {
+        if (map is null || map.Count > 4 || map.Any(pair =>
             !Enum.IsDefined(pair.Key) || string.IsNullOrWhiteSpace(pair.Value) ||
             pair.Value.Length > 512 || pair.Value.Any(char.IsControl)))
-            throw new InvalidDataException("Invalid installed voice selection.");
-        ValidateCharacters(Characters);
+            throw new InvalidDataException("Invalid voice selection.");
     }
 
     private static void ValidateCharacters(List<CharacterVoice>? characters)
@@ -87,7 +109,10 @@ public sealed class Profile
         {
             if (character is null || !Enum.IsDefined(character.Role) ||
                 character.Role == VoiceRole.Unknown || character.Aliases is null ||
-                character.Aliases.Length > 16)
+                character.Aliases.Length > 16 || character.Rate is < -5 or > 5 ||
+                character.Volume is < 0 or > 100 || (character.VoiceId is { } id &&
+                (id.Length is < 8 or > 40 || !id.StartsWith("kokoro:", StringComparison.Ordinal) ||
+                 id[7..].Any(ch => !(char.IsAsciiLetterLower(ch) || ch == '_')))))
                 throw new InvalidDataException("Invalid character mapping.");
             foreach (var label in character.Aliases.Prepend(character.Name))
             {
@@ -130,16 +155,27 @@ public sealed class ProfileStore(string path)
         using var parsed = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 12 });
         RejectDuplicateKeys(parsed.RootElement);
         var document = JsonSerializer.Deserialize<Document>(bytes, Options);
-        if (document is null || document.Version != 1)
+        if (document is null || document.Version is not (1 or 2))
             throw new InvalidDataException("Unknown profile version.");
         Validate(document.Profiles);
+        if (document.Version == 1)
+        {
+            var previous = parsed.RootElement.GetProperty("Profiles");
+            for (var index = 0; index < document.Profiles.Count; index++)
+            {
+                var profile = document.Profiles[index];
+                profile.LegacyVoices = new Dictionary<VoiceRole, string>(profile.Voices);
+                if (!previous[index].TryGetProperty("Fallback", out _)) profile.Fallback = VoiceRole.Narrator;
+                if (!previous[index].TryGetProperty("Interrupt", out _)) profile.Interrupt = false;
+            }
+        }
         return document.Profiles;
     }
 
     public void Save(List<Profile> profiles)
     {
         Validate(profiles);
-        var bytes = JsonSerializer.SerializeToUtf8Bytes(new Document(1, profiles), Options);
+        var bytes = JsonSerializer.SerializeToUtf8Bytes(new Document(2, profiles), Options);
         if (bytes.Length > MaxBytes) throw new InvalidDataException("Profile file exceeds 2 MiB.");
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         var temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";

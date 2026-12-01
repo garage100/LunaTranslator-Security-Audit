@@ -1,13 +1,10 @@
 # Known limitations
 
-| Area | Limit and remaining check |
-|---|---|
-| Windows execution | The Windows x64 PE artifacts were built from Linux. The GUI, foreground capture, TTS playback, hotkeys, native Windows loading, standard-user launch and Windows PowerShell build remain to be exercised on a supported Windows machine. |
-| Visible desktop capture | Windowed or borderless play is the intended path. Exclusive fullscreen, protected content, remote sessions, GPU overlays and always-on-top windows can yield black or mixed pixels. Foreground and geometry checks cannot rule out every overlay or a focus change between checks. Multi-monitor DPI and mixed refresh rates need a real test. |
-| Recognition | English only. Stylized lettering, low contrast, noisy or moving backgrounds and tiny speaker labels can impair results. Select separate, tight boxes. Dialogue and speaker boxes each have a 2.1-million-pixel OCR limit. |
-| Timing and duplicates | The dwell is a heuristic. A game that pauses mid-line longer than the configured dwell can trigger premature speech. A late continuation that begins with an already-spoken partial line can be suppressed. A visibly repeated line may need a sustained blank between presentations. |
-| Speaker and roles | Matching uses the visible name and exact normalized aliases. A misspelling can use the fallback. Role and voice mapping are manual. A portrait region stores geometry for a future matcher. |
-| Voice inventory | English voice availability, quality, rate and output device vary with Windows. The installed OneCore path and the Microsoft SAPI vendor filter require host testing. SAPI fallback is attempted when a OneCore engine failure matches a supported exception or the requested voice is unavailable. |
-| Performance | OCR is CPU-only with bounded regions and a single loop. Gaming CPU, RAM, latency and power overhead have not been measured on Windows. |
-| Profile data | Profile JSON is per-user plain text and contains selected window titles, names and preferences. An unreadable file is preserved, and its current session is kept in memory. |
-| Verification | Microsoft-authored NuGet packages passed the available signature verification with warnings about unavailable revocation information. The WinSDK package’s binary redistribution terms are linked in the notices and should be reviewed before redistributing a built bundle. |
+- Windows x64 binaries were produced on Linux. WinMM playback, Microsoft SAPI, GUI behavior, display capture, hotkeys, process traces, standard-user launch and the full build-script run still require Windows validation.
+- The 28 voices are fixed American and British English presets. The embedded bank also contains other languages, which the application does not expose. Dialogue OCR is English-only. The portrait box retains geometry for future use.
+- Capture still depends on visible foreground pixels. Protected content, exclusive fullscreen, overlays and mixed DPI can affect OCR. Unusual names and text effects can cause incorrect pronunciations or recognition.
+- Cancellation discards stale audio and stops playback. One native sentence batch can remain in progress until its callback returns. New stabilized text replaces pending text. A scene without a blank or OCR-recognizable change cannot be inferred automatically.
+- The engine validates fixed file hashes and paths, with the extracted application directory remaining a trusted local boundary. The Windows ETW and installed speech behavior still require live acceptance. Revocation checks for NuGet signing remain incomplete.
+- The first utterance includes model-session initialization. CPU latency and memory depend on the machine and settings. NVIDIA GPU support was evaluated from releases and is outside this CPU build. Actual GPU measurements are pending.
+- Old OneCore IDs are retained in version 2 profile data. OneCore execution is absent, so those IDs do not select a Windows voice. SAPI fallback depends on installed Microsoft English voices.
+- No public Windows archive is included in this release. The Windows SDK projection is removed. Redistribution verification still covers the .NET Windows runtime terms for a self-contained bundle and exact corresponding source for the bundled eSpeak implementation and data.

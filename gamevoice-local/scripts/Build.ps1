@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 [CmdletBinding()]
-param([switch]$Acquire, [string]$WorkRoot = (Join-Path $PSScriptRoot '..\.build'), [ValidateRange(1,32)][int]$Jobs = 3)
+param([switch]$Acquire, [switch]$FrameworkDependent, [switch]$Int8, [string]$WorkRoot = (Join-Path $PSScriptRoot '..\.build'), [ValidateRange(1,32)][int]$Jobs = 3)
 
 $ErrorActionPreference = 'Stop'
 if ($env:OS -ne 'Windows_NT' -or $env:PROCESSOR_ARCHITECTURE -ne 'AMD64' -or ![Environment]::Is64BitProcess) { throw 'This procedure requires Windows x64.' }
@@ -11,7 +11,10 @@ $downloads = Join-Path $work 'downloads'
 $runRoot = Join-Path $work ([Guid]::NewGuid().ToString('N'))
 New-Item -Type Directory -Force -Path $downloads,$runRoot | Out-Null
 $lock = Get-Content -LiteralPath (Join-Path $source 'DEPENDENCY_LOCK.json') -Raw | ConvertFrom-Json
-$model = (Get-Content -LiteralPath (Join-Path $source 'MODEL_MANIFEST.json') -Raw | ConvertFrom-Json).models[0]
+$models = Get-Content -LiteralPath (Join-Path $source 'MODEL_MANIFEST.json') -Raw | ConvertFrom-Json
+$model = $models.models[0]
+$assetPins = Get-Content -LiteralPath (Join-Path $source 'Neural\AssetHashes.json') -Raw | ConvertFrom-Json
+$selfContained = (!$FrameworkDependent).ToString().ToLowerInvariant()
 
 function Invoke-Checked([string]$Program, [string[]]$Arguments) {
     & $Program @Arguments
@@ -39,6 +42,21 @@ function Unpack([string]$Name, [string]$Destination) {
 }
 function Posix([string]$PathValue) { return $PathValue.Replace('\','/') }
 
+function Unpack-PinnedTar($Spec, [string]$Destination) {
+    $archive = Get-VerifiedInput $Spec $Spec.file
+    $tar = Join-Path ([Environment]::SystemDirectory) 'tar.exe'
+    New-Item -Type Directory -Path $Destination | Out-Null
+    Invoke-Checked $tar @('-xjf',$archive,'-C',$Destination)
+}
+function Copy-PinnedAsset($Pin, [string]$Origin, [string]$Bundle) {
+    if (!(Test-Path -LiteralPath $Origin -PathType Leaf)) { throw "Missing $($Pin.Path)." }
+    $item = Get-Item -LiteralPath $Origin
+    if ($item.Length -ne $Pin.Bytes -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or (Get-FileHash -LiteralPath $Origin -Algorithm SHA256).Hash -ne $Pin.Sha256) { throw "Invalid extracted asset $($Pin.Path)." }
+    $target = Join-Path $Bundle $Pin.Path
+    New-Item -Type Directory -Force -Path (Split-Path -Parent $target) | Out-Null
+    Copy-Item -LiteralPath $Origin -Destination $target
+}
+
 Unpack 'sdk-win.zip' 'sdk'
 Unpack 'llvm-win.zip' 'llvm'
 Unpack 'cmake-win.zip' 'cmake'
@@ -46,6 +64,14 @@ Unpack 'ninja-win.zip' 'ninja'
 Unpack 'tesseract-source.zip' 'source'
 Unpack 'leptonica-source.zip' 'source'
 $modelFile = Get-VerifiedInput $model 'eng.traineddata'
+$kokoro = $models.archives | Where-Object { $_.variant -eq $(if ($Int8) { 'int8' } else { 'fp32' }) }
+$kokoroStaging = Join-Path $runRoot 'kokoro-archive'
+Unpack-PinnedTar $kokoro $kokoroStaging
+$kokoroFiles = Join-Path $kokoroStaging $kokoro.directory
+$sherpa = $lock.inputs | Where-Object { $_.file -eq 'sherpa-win.tar.bz2' }
+$sherpaStaging = Join-Path $runRoot 'sherpa-archive'
+Unpack-PinnedTar $sherpa $sherpaStaging
+$sherpaFiles = Join-Path $sherpaStaging 'sherpa-onnx-v1.13.8-win-x64-shared-MT-Release-lib\lib' 
 $dotnet = Join-Path $runRoot 'sdk\dotnet.exe'
 $llvm = Join-Path $runRoot 'llvm\llvm-mingw-20261117-ucrt-x86_64\bin'
 $cmake = Join-Path $runRoot 'cmake\cmake-4.5.1-windows-x86_64\bin\cmake.exe'
@@ -106,16 +132,25 @@ try {
     if ((& $dotnet --version) -ne $lock.sdkVersion) { throw 'SDK version does not match global.json.' }
     Invoke-Checked $dotnet @('restore','Tests/Tests.csproj','--locked-mode','--configfile',$config)
     Invoke-Checked $dotnet @('run','--project','Tests/Tests.csproj','--no-restore','-c','Release','--disable-build-servers')
-    Invoke-Checked $dotnet @('restore','Desktop/Desktop.csproj','--locked-mode','--configfile',$config)
+    Invoke-Checked $dotnet @('restore','Desktop/Desktop.csproj','--locked-mode','--configfile',$config,"-p:SelfContained=$selfContained")
     $bundle = Join-Path $runRoot 'GameVoice-Local-win-x64'
-    Invoke-Checked $dotnet @('publish','Desktop/Desktop.csproj','--no-restore','-c','Release','-o',$bundle,'--disable-build-servers')
+    Invoke-Checked $dotnet @('publish','Desktop/Desktop.csproj','--no-restore','-c','Release','--self-contained',$selfContained,'-o',$bundle,'--disable-build-servers')
 }
 finally { Pop-Location }
+if (Test-Path -LiteralPath (Join-Path $bundle 'Microsoft.Windows.SDK.NET.dll')) { throw 'The Windows SDK projection entered the release graph.' }
 Copy-Item -LiteralPath $nativeDll -Destination $bundle
+foreach ($pin in $assetPins) {
+    if ($pin.Path.StartsWith('native/win-x64/')) { Copy-PinnedAsset $pin (Join-Path $sherpaFiles (Split-Path -Leaf $pin.Path)) $bundle }
+    if ($pin.Path.StartsWith('kokoro/') -and $pin.Path -notin @('kokoro/model.onnx','kokoro/model.int8.onnx')) { Copy-PinnedAsset $pin (Join-Path $kokoroFiles $pin.Path.Substring(7)) $bundle }
+    if ($pin.Path -eq "kokoro/$($kokoro.modelFile)") { Copy-PinnedAsset $pin (Join-Path $kokoroFiles $kokoro.modelFile) $bundle }
+}
 $modelDir = Join-Path $bundle 'models'
 New-Item -Type Directory -Path $modelDir | Out-Null
 Copy-Item -LiteralPath $modelFile -Destination (Join-Path $modelDir 'eng.traineddata')
 Copy-Item -LiteralPath (Join-Path $source 'LICENSES') -Destination $bundle -Recurse
-foreach ($name in @('README.md','THIRD_PARTY_NOTICES.md','DEPENDENCY_LOCK.json','MODEL_MANIFEST.json','SBOM.json')) { Copy-Item -LiteralPath (Join-Path $source $name) -Destination $bundle }
+foreach ($name in @('README.md','THIRD_PARTY_NOTICES.md','DEPENDENCY_LOCK.json','MODEL_MANIFEST.json','SBOM.json','VOICE_INVENTORY.json')) { Copy-Item -LiteralPath (Join-Path $source $name) -Destination $bundle }
 Get-ChildItem -LiteralPath $bundle -Recurse -File | Sort-Object FullName | ForEach-Object { '{0}  {1}' -f (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), (Posix $_.FullName.Substring($bundle.Length + 1)) } | Set-Content -LiteralPath (Join-Path $bundle 'SHA256SUMS.txt') -Encoding ASCII
+$zip = Join-Path $runRoot 'GameVoice-Local-v0.2.0-win-x64.zip'
+Compress-Archive -LiteralPath $bundle -DestinationPath $zip
 Write-Output "Bundle directory $bundle"
+Get-FileHash -LiteralPath $zip -Algorithm SHA256

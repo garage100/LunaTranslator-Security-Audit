@@ -1,0 +1,198 @@
+[
+  {
+    "Id": "kokoro:af_alloy",
+    "Speaker": 0,
+    "Name": "Alloy",
+    "Accent": "American English",
+    "Gender": "Female"
+  },
+  {
+    "Id": "kokoro:af_aoede",
+    "Speaker": 1,
+    "Name": "Aoede",
+    "Accent": "American English",
+    "Gender": "Female"
+  },
+  {
+    "Id": "kokoro:af_bella",
+    "Speaker": 2,
+    "Name": "Bella",
+    "Accent": "American English",
+    "Gender": "Female"
+  },
+  {
+    "Id": "kokoro:af_heart",
+    "Speaker": 3,
+    "Name": "Heart",
+    "Accent": "American English",
+    "Gender": "Female"
+  },
+  {
+    "Id": "kokoro:af_jessica",
+    "Speaker": 4,
+    "Name": "Jessica",
+    "Accent": "American English",
+    "Gender": "Female"
+  },
+  {
+    "Id": "kokoro:af_kore",
+    "Speaker": 5,
+    "Name": "Kore",
+    "Accent": "American English",
+    "Gender": "Female"
+  },
+  {
+    "Id": "kokoro:af_nicole",
+    "Speaker": 6,
+    "Name": "Nicole",
+    "Accent": "American English",
+    "Gender": "Female"
+  },
+  {
+    "Id": "kokoro:af_nova",
+    "Speaker": 7,
+    "Name": "Nova",
+    "Accent": "American English",
+    "Gender": "Female"
+  },
+  {
+    "Id": "kokoro:af_river",
+    "Speaker": 8,
+    "Name": "River",
+    "Accent": "American English",
+    "Gender": "Female"
+  },
+  {
+    "Id": "kokoro:af_sarah",
+    "Speaker": 9,
+    "Name": "Sarah",
+    "Accent": "American English",
+    "Gender": "Female"
+  },
+  {
+    "Id": "kokoro:af_sky",
+    "Speaker": 10,
+    "Name": "Sky",
+    "Accent": "American English",
+    "Gender": "Female"
+  },
+  {
+    "Id": "kokoro:am_adam",
+    "Speaker": 11,
+    "Name": "Adam",
+    "Accent": "American English",
+    "Gender": "Male"
+  },
+  {
+    "Id": "kokoro:am_echo",
+    "Speaker": 12,
+    "Name": "Echo",
+    "Accent": "American English",
+    "Gender": "Male"
+  },
+  {
+    "Id": "kokoro:am_eric",
+    "Speaker": 13,
+    "Name": "Eric",
+    "Accent": "American English",
+    "Gender": "Male"
+  },
+  {
+    "Id": "kokoro:am_fenrir",
+    "Speaker": 14,
+    "Name": "Fenrir",
+    "Accent": "American English",
+    "Gender": "Male"
+  },
+  {
+    "Id": "kokoro:am_liam",
+    "Speaker": 15,
+    "Name": "Liam",
+    "Accent": "American English",
+    "Gender": "Male"
+  },
+  {
+    "Id": "kokoro:am_michael",
+    "Speaker": 16,
+    "Name": "Michael",
+    "Accent": "American English",
+    "Gender": "Male"
+  },
+  {
+    "Id": "kokoro:am_onyx",
+    "Speaker": 17,
+    "Name": "Onyx",
+    "Accent": "American English",
+    "Gender": "Male"
+  },
+  {
+    "Id": "kokoro:am_puck",
+    "Speaker": 18,
+    "Name": "Puck",
+    "Accent": "American English",
+    "Gender": "Male"
+  },
+  {
+    "Id": "kokoro:am_santa",
+    "Speaker": 19,
+    "Name": "Santa",
+    "Accent": "American English",
+    "Gender": "Male"
+  },
+  {
+    "Id": "kokoro:bf_alice",
+    "Speaker": 20,
+    "Name": "Alice",
+    "Accent": "British English",
+    "Gender": "Female"
+  },
+  {
+    "Id": "kokoro:bf_emma",
+    "Speaker": 21,
+    "Name": "Emma",
+    "Accent": "British English",
+    "Gender": "Female"
+  },
+  {
+    "Id": "kokoro:bf_isabella",
+    "Speaker": 22,
+    "Name": "Isabella",
+    "Accent": "British English",
+    "Gender": "Female"
+  },
+  {
+    "Id": "kokoro:bf_lily",
+    "Speaker": 23,
+    "Name": "Lily",
+    "Accent": "British English",
+    "Gender": "Female"
+  },
+  {
+    "Id": "kokoro:bm_daniel",
+    "Speaker": 24,
+    "Name": "Daniel",
+    "Accent": "British English",
+    "Gender": "Male"
+  },
+  {
+    "Id": "kokoro:bm_fable",
+    "Speaker": 25,
+    "Name": "Fable",
+    "Accent": "British English",
+    "Gender": "Male"
+  },
+  {
+    "Id": "kokoro:bm_george",
+    "Speaker": 26,
+    "Name": "George",
+    "Accent": "British English",
+    "Gender": "Male"
+  },
+  {
+    "Id": "kokoro:bm_lewis",
+    "Speaker": 27,
+    "Name": "Lewis",
+    "Accent": "British English",
+    "Gender": "Male"
+  }
+]

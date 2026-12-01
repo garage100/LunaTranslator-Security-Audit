@@ -4,6 +4,9 @@
     "net10.0": {
       "core": {
         "type": "Project"
+      },
+      "neural": {
+        "type": "Project"
       }
     }
   }

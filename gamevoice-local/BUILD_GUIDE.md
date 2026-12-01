@@ -1,44 +1,29 @@
-# Build GameVoice Local for Windows x64
+# Build GameVoice Local v0.2.0
 
-Use a supported, patched, 64-bit Windows 11 machine and 64-bit PowerShell. Work from the GameVoice source directory, which contains global.json, scripts, Desktop, Native, Core and Tests. Extract the source into a local directory you control. The resulting folder contains a self-contained .NET runtime. Windows supplies its UCRT and installed voices.
-
-## Acquire and verify inputs
-
-Run the reviewed build script with the explicit acquisition switch if the build inputs are missing. The script checks the pinned SHA256 before opening archives or invoking tools, requires the expected Microsoft NuGet author certificates, restores from a local feed and compiles only the reduced project. The initial acquisition reaches Microsoft, NuGet and GitHub, with GitHub redirecting release assets to its release-asset CDN. NuGet can use certificate revocation endpoints for signature validation. [DEPENDENCY_LOCK.json](DEPENDENCY_LOCK.json) · [MODEL_MANIFEST.json](MODEL_MANIFEST.json)
+Use a supported Windows 11 x64 machine and 64-bit PowerShell. Run from the GameVoice source directory, which contains scripts, Core, Desktop and Neural. The updated script acquires and verifies the SDK, compiler, NuGet packages, OCR dependencies, Kokoro archive, and Sherpa native payload. It checks individual extracted asset hashes, runs the core tests, builds the native OCR DLL, and writes a local portable ZIP and SHA256SUMS.txt. Python is unnecessary for this build.
 
 ~~~powershell
 & .\scripts\Build.ps1 -Acquire
 ~~~
 
-For an offline rebuild, first transfer or retain the Windows archives, six NuGet packages and one traineddata file under .build\downloads, using the filenames in the two manifests. Then run the same build with acquisition omitted. Offline restore reads its package content from the verified local feed. Revocation checks require previously cached responses or access to the certificate authority. Record any warnings in acceptance results.
+Use this command for a smaller framework-dependent package. It uses the official Microsoft .NET Desktop Runtime 10.0.15 x64 or a compatible serviced patch already installed on the Windows machine. Its package omits the bundled .NET runtime. The build still acquires and verifies its build-time SDK and runtime packs.
+
+~~~powershell
+& .\scripts\Build.ps1 -Acquire -FrameworkDependent
+~~~
+
+Use INT8 to trade lower memory and disk footprint for slower observed inference on the tested CPU.
+
+~~~powershell
+& .\scripts\Build.ps1 -Acquire -Int8
+~~~
+
+To rebuild offline, retain the verified files in .build\downloads and omit -Acquire, keeping the same variant switches. NuGet signature and revocation verification behavior depends on the Windows certificate store, cached data and connectivity.
 
 ~~~powershell
 & .\scripts\Build.ps1
 ~~~
 
-Use a fresh work root for an independent run with its own input cache. Each build creates a separate build and publish directory even when the verified download cache is reused.
+The script prints the bundle path and ZIP SHA256. Extract every file, keep the data folders intact, and launch GameVoice.Local.exe as your standard user. Preview a Kokoro voice and check Diagnostics before running a game. With a framework-dependent bundle, install the official Windows Desktop Runtime through Microsoft if needed.
 
-~~~powershell
-& .\scripts\Build.ps1 -WorkRoot C:\GameVoiceBuild -Acquire -Jobs 3
-~~~
-
-## Stages and expected output
-
-1. Verify each archive, package and model against the manifests. Unpack the SDK, LLVM-MinGW, CMake, Ninja, Tesseract and Leptonica into a fresh run directory.
-2. Build the static Leptonica library with file codecs disabled. Compile Tesseract LSTM-only and statically link it with Leptonica and the narrowed C++ bridge. The script rejects the native DLL if its architecture, imports or expected bridge exports fail the gate.
-3. Run the seven core tests and restore the desktop project in locked mode. Cross-project references stay inside the GameVoice directory.
-4. Publish the Windows x64 app as a directory. Place the native DLL, exact traineddata model and license material in that directory. Generate SHA256SUMS.txt and print the bundle directory.
-
-The script does not run the built GUI. Follow the acceptance rows in [SECURITY_VERIFICATION.md](SECURITY_VERIFICATION.md) on Windows. A verifier can compare two bundle manifests made from the same commit and host toolchain. Reproducibility observations and their scope are in [BUILD_STATUS.md](BUILD_STATUS.md).
-
-## Portable packaging
-
-Keep the full folder printed by the script. Run GameVoice.Local.exe directly after extracting it on Windows, and use the application’s **Diagnostics → Check local OCR** and **Voices → Preview voice** controls to verify the local engines. For a local ZIP, while still in the source directory, use:
-
-~~~powershell
-$bundle = (Get-ChildItem -Path .\.build\*\GameVoice-Local-win-x64\SHA256SUMS.txt | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1).Directory.FullName
-Compress-Archive -LiteralPath $bundle -DestinationPath .\GameVoice-Local-win-x64.zip
-Get-FileHash -LiteralPath .\GameVoice-Local-win-x64.zip -Algorithm SHA256
-~~~
-
-ZIP metadata can vary with the packaging host and time. The file hashes in SHA256SUMS.txt are the comparison point for reproducibility. Redistributors must include corresponding GPL source and applicable notices and satisfy the Microsoft SDK redistribution terms. This repository publishes source and reports.
+The package is built for local use. Redistribution requires the license evidence and corresponding-source checks in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). [Build status](BUILD_STATUS.md)

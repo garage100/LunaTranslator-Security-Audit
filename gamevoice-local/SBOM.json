@@ -1,13 +1,13 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "version": 1,
+  "version": 2,
   "metadata": {
     "component": {
       "bom-ref": "gamevoice",
       "type": "application",
       "name": "GameVoice Local",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "scope": "required",
       "licenses": [
         {
@@ -29,21 +29,21 @@
       "bom-ref": "desktop",
       "type": "library",
       "name": "GameVoice.Local",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "scope": "required"
     },
     {
       "bom-ref": "core",
       "type": "library",
       "name": "GameVoice core",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "scope": "required"
     },
     {
       "bom-ref": "native",
       "type": "library",
       "name": "GameVoice.Ocr",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "scope": "required",
       "properties": [
         {
@@ -55,13 +55,13 @@
     {
       "bom-ref": "windows",
       "type": "operating-system",
-      "name": "Microsoft Windows with UCRT, Win32, OneCore and SAPI",
+      "name": "Windows with UCRT, Win32, WinMM, and SAPI",
       "version": "Host-dependent",
       "scope": "required",
       "properties": [
         {
           "name": "gamevoice:voices",
-          "value": "Installed English voices. No voice assets are redistributed."
+          "value": "Installed Microsoft English SAPI fallback voices. No Windows voice assets shipped."
         }
       ]
     },
@@ -215,38 +215,6 @@
         {
           "name": "gamevoice:revision",
           "value": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7"
-        }
-      ]
-    },
-    {
-      "bom-ref": "nuget:microsoft.windows.sdk.net.ref.10.0.19041.57.nupkg",
-      "type": "library",
-      "name": "Microsoft.Windows.SDK.NET.Ref",
-      "version": "10.0.19041.57",
-      "scope": "required",
-      "hashes": [
-        {
-          "alg": "SHA-256",
-          "content": "90b18f2cf7d7a23f5b0bfe2b86d8dda45881481f677ce36eccaf6e9ab50b6b4b"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.net.ref/10.0.19041.57/microsoft.windows.sdk.net.ref.10.0.19041.57.nupkg"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "name": "https://aka.ms/WinSDKLicenseURL"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "gamevoice:input:role",
-          "value": "nuget"
         }
       ]
     },
@@ -677,6 +645,346 @@
           "value": "65727574dfcd264acbb0c3e07860e4e9e9b22185"
         }
       ]
+    },
+    {
+      "type": "library",
+      "name": "GameVoice Neural",
+      "version": "0.2.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-3.0-only"
+          }
+        }
+      ],
+      "bom-ref": "neural"
+    },
+    {
+      "type": "data",
+      "name": "eSpeak NG data in Sherpa Kokoro v1.0 archives",
+      "version": "Kokoro v1.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-3.0-or-later and per-file notices"
+          }
+        }
+      ],
+      "bom-ref": "espeak-data"
+    },
+    {
+      "type": "library",
+      "name": "Sherpa-ONNX",
+      "version": "1.13.8",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0 for Sherpa, plus transitive licenses including GNU GPL for eSpeak NG"
+          }
+        }
+      ],
+      "bom-ref": "native-runtime:sherpa-win.tar.bz2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-v1.13.8-win-x64-shared-MT-Release-lib.tar.bz2"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b8eedf41bd6d3779218887b48367bb7a3ece5aaa7667f01f69ee823a12b0a9e7"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Sherpa-ONNX",
+      "version": "1.13.8",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0 for Sherpa, plus transitive licenses including GNU GPL for eSpeak NG"
+          }
+        }
+      ],
+      "bom-ref": "test-only:sherpa-linux.tar.bz2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-v1.13.8-linux-x64-shared-lib.tar.bz2"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3892d184be41027e18165e67f549cd4e4cdd8dcd73ac5579e97afd55e14e30b6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ONNX Runtime",
+      "version": "1.28.2",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT plus ThirdPartyNotices"
+          }
+        }
+      ],
+      "bom-ref": "provenance-only:ort-windows-release.tar.bz2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/csukuangfj/onnxruntime-libs/releases/download/v1.28.2/onnxruntime-win-x64-MT-Release-1.28.2.tar.bz2"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cd7f757f7a38ce14238bc9198bee197a9430b42ec3ecadea3408dd2e832eb02e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Piper Phonemize",
+      "version": "Pinned Sherpa source dependency",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "bom-ref": "statically linked:piper-phonemize-source.zip",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/csukuangfj/piper-phonemize/archive/f3ff95afc03640bc1399e113e83361192a2fafb4.zip"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d9cca4e2bdc7d6dd8dffb96a4668283dbd3f77a9c194a3e530c1e8eba9406a5d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "eSpeak NG",
+      "version": "Pinned Sherpa source dependency",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-3.0-or-later and third-party terms"
+          }
+        }
+      ],
+      "bom-ref": "statically linked:espeak-source.zip",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/csukuangfj/espeak-ng/archive/ed530aa113046142eb5115cf2fc9157854d0ffe1.zip"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e4e262cbe34f7fe21f91f1ba3397f2728e1f30eafbae7853f2b753a9ed13f0dd"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "name": "Kokoro 82M fp32",
+      "version": "1.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "bom-ref": "model:kokoro-fp32",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "60703707bc05ccd48d60e1eb723f38b07d6e474795a0b6a588d7220400e0f7a4"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "name": "Kokoro 82M int8",
+      "version": "1.0",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "bom-ref": "model:kokoro-int8",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "72c347230107ef8a31098ec4d468a605244beef5f1ed00db97efa13518800653"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "kaldi-native-fbank",
+      "version": "v1.22.3",
+      "scope": "required",
+      "bom-ref": "sherpa-source:kaldi-native-fbank",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9176cc66fc7ce1edf85cf355b06e320c57db6297df74277f575183468893cf61"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/csukuangfj/kaldi-native-fbank/archive/refs/tags/v1.22.3.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "kaldi-decoder",
+      "version": "v0.3.0",
+      "scope": "required",
+      "bom-ref": "sherpa-source:kaldi-decoder",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b9f34cfb4fd3b1344100eead79ef4d37aa15962274b9e3056de345021f76a1b0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/k2-fsa/kaldi-decoder/archive/refs/tags/v0.3.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "simple-sentencepiece",
+      "version": "v0.7",
+      "scope": "required",
+      "bom-ref": "sherpa-source:simple-sentencepiece",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1748a822060a35baa9f6609f84efc8eb54dc0e74b9ece3d82367b7119fdc75af"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/pkufool/simple-sentencepiece/archive/refs/tags/v0.7.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "json",
+      "version": "v3.12.0",
+      "scope": "required",
+      "bom-ref": "sherpa-source:json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4b92eb0c06d10683f7447ce9406cb97cd4b453be18d7279320f7b2f025c10187"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/nlohmann/json/archive/refs/tags/v3.12.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "hclust-cpp",
+      "version": "2026-02-25",
+      "scope": "required",
+      "bom-ref": "sherpa-source:hclust-cpp",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8f14e024c709d73afb40ae69cb22de4b73dba67cbce40f2e518813da8139ab56"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Review bundled original notice"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/csukuangfj/hclust-cpp/archive/refs/tags/2026-02-25.tar.gz"
+        }
+      ]
     }
   ],
   "dependencies": [
@@ -691,7 +999,7 @@
         "nuget:system.speech.10.0.15.nupkg",
         "nuget:microsoft.netcore.app.runtime.win-x64.10.0.15.nupkg",
         "nuget:microsoft.windowsdesktop.app.runtime.win-x64.10.0.15.nupkg",
-        "nuget:microsoft.windows.sdk.net.ref.10.0.19041.57.nupkg"
+        "neural"
       ]
     },
     {
@@ -702,7 +1010,7 @@
         "windows",
         "model.en",
         "nuget:system.speech.10.0.15.nupkg",
-        "nuget:microsoft.windows.sdk.net.ref.10.0.19041.57.nupkg"
+        "neural"
       ]
     },
     {
@@ -717,6 +1025,31 @@
     {
       "ref": "core",
       "dependsOn": []
+    },
+    {
+      "ref": "neural",
+      "dependsOn": [
+        "native-runtime:sherpa-win.tar.bz2",
+        "statically linked:piper-phonemize-source.zip",
+        "statically linked:espeak-source.zip",
+        "model:kokoro-fp32",
+        "model:kokoro-int8",
+        "espeak-data",
+        "windows"
+      ]
+    },
+    {
+      "ref": "native-runtime:sherpa-win.tar.bz2",
+      "dependsOn": [
+        "provenance-only:ort-windows-release.tar.bz2",
+        "statically linked:piper-phonemize-source.zip",
+        "statically linked:espeak-source.zip",
+        "sherpa-source:kaldi-native-fbank",
+        "sherpa-source:kaldi-decoder",
+        "sherpa-source:simple-sentencepiece",
+        "sherpa-source:json",
+        "sherpa-source:hclust-cpp"
+      ]
     }
   ]
 }
