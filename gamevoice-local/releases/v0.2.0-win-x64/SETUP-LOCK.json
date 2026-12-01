@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "version": "0.2.0",
+  "applicationCommit": "e9e08f8835e3ddc8d6018620b456cb8157644ffc",
+  "payload": [
+    {
+      "path": "payload/Core.dll",
+      "destination": "Core.dll",
+      "bytes": 38400,
+      "sha256": "87abde59a3cba73d0ff13d3b1b18388129eded5c7fec6c3d9357f530026b09a3"
+    },
+    {
+      "path": "payload/GameVoice.Local.deps.json",
+      "destination": "GameVoice.Local.deps.json",
+      "bytes": 1689,
+      "sha256": "f0b440f32bedb4a4b6c427359a0ea7405f80f0d23172c7c3f8063d12cbda79c3"
+    },
+    {
+      "path": "payload/GameVoice.Local.dll",
+      "destination": "GameVoice.Local.dll",
+      "bytes": 64512,
+      "sha256": "7766d27c8f7b9f2c9aaabc404a237ab098f508da55bcea2e6fc9252c2b8281ae"
+    },
+    {
+      "path": "payload/GameVoice.Local.exe",
+      "destination": "GameVoice.Local.exe",
+      "bytes": 162816,
+      "sha256": "a16d9f723e2ac57679a86515762d25f2fe3eb75161cb3688591be56e6f480a4a"
+    },
+    {
+      "path": "payload/GameVoice.Local.runtimeconfig.json",
+      "destination": "GameVoice.Local.runtimeconfig.json",
+      "bytes": 500,
+      "sha256": "30d0dc491056efaaa5e3816f68a688b28e32ff6ca4d3bc85c148c1708d23a453"
+    },
+    {
+      "path": "payload/GameVoice.Ocr.dll",
+      "destination": "GameVoice.Ocr.dll",
+      "bytes": 3327488,
+      "sha256": "88428a1d7b21bf48370ea5e76a59eb7c6f7833d51b863dca53e39ee18ebec97a"
+    },
+    {
+      "path": "payload/Neural.dll",
+      "destination": "Neural.dll",
+      "bytes": 84480,
+      "sha256": "924bc51ba0713b7e10c82ac8e12e6fd7fb7e65b344fd418d69fe3a1ac8e8665d"
+    },
+    {
+      "path": "payload/START-HERE.txt",
+      "destination": "START-HERE.txt",
+      "bytes": 676,
+      "sha256": "bc9a88a001953cf1598cd54db445d2551a5630167715f09e4d8958f9494e4640"
+    },
+    {
+      "path": "payload/Start-GameVoice.cmd",
+      "destination": "Start-GameVoice.cmd",
+      "bytes": 324,
+      "sha256": "146b9a4ed2e74efaaa716dac0e8f41fe749d5b50d06b0cbbcfcc953196ede95a"
+    },
+    {
+      "path": "payload/System.Speech.dll",
+      "destination": "System.Speech.dll",
+      "bytes": 686888,
+      "sha256": "39c4271776d9587664af10b4aedc38e0b176f6df705319847a92701f4376e68a"
+    },
+    {
+      "path": "LICENSES/DotNet-MIT.txt",
+      "destination": "LICENSES/DotNet-MIT.txt",
+      "bytes": 1116,
+      "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+    },
+    {
+      "path": "LICENSES/DotNet-ThirdPartyNotices.txt",
+      "destination": "LICENSES/DotNet-ThirdPartyNotices.txt",
+      "bytes": 77436,
+      "sha256": "2dc8f8c5a39401e928b5784ab564eb8b3ceb99ead3df8f260e0cab7e0bbecc7a"
+    },
+    {
+      "path": "LICENSES/GPL-3.0.txt",
+      "destination": "LICENSES/GPL-3.0.txt",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "LICENSES/LLVM-MinGW.txt",
+      "destination": "LICENSES/LLVM-MinGW.txt",
+      "bytes": 15141,
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+    },
+    {
+      "path": "LICENSES/Leptonica-BSD.txt",
+      "destination": "LICENSES/Leptonica-BSD.txt",
+      "bytes": 1521,
+      "sha256": "87829abb5bbb00b55a107365da89e9a33f86c4250169e5a1e5588505be7d5806"
+    },
+    {
+      "path": "LICENSES/MinGW-w64-COPYING.txt",
+      "destination": "LICENSES/MinGW-w64-COPYING.txt",
+      "bytes": 2326,
+      "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+    },
+    {
+      "path": "LICENSES/System.Speech-ThirdPartyNotices.txt",
+      "destination": "LICENSES/System.Speech-ThirdPartyNotices.txt",
+      "bytes": 78041,
+      "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+    },
+    {
+      "path": "LICENSES/Tesseract-Apache-2.0.txt",
+      "destination": "LICENSES/Tesseract-Apache-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "REDISTRIBUTION.md",
+      "destination": "REDISTRIBUTION.md",
+      "bytes": 8208,
+      "sha256": "a8b8cddafe8d12bd9b690a50394ee7efe116331c19f0edfe924f53b6c0ce9d3b"
+    }
+  ],
+  "downloads": [
+    {
+      "kind": "dotnet-core",
+      "file": "dotnet-runtime-10.0.15-win-x64.zip",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.15/dotnet-runtime-10.0.15-win-x64.zip",
+      "bytes": 36980907,
+      "sha256": "c9f219ad2ec570478f4b1950ae56f88a48e76cabba75e7f54764a1d8a9009e87",
+      "sha512": "06f0bedd59ae4ac722ada805a6d6bbf605bcdc790c71f59b7003878072902b5cde5dec8c40c0baa81192660d4748e9d79afdbdcb0c0ea9d6b821d0a044c4c6dd"
+    },
+    {
+      "kind": "dotnet-desktop",
+      "file": "windowsdesktop-runtime-10.0.15-win-x64.zip",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/10.0.15/windowsdesktop-runtime-10.0.15-win-x64.zip",
+      "bytes": 39170881,
+      "sha256": "60f6a65f98a0882deeba9ab78ac923745b420cb9c0a84b9fe47cf3ac5f61c7ed",
+      "sha512": "d82ee2e70f0c1ee7af3a908a944541993782aa80a3fd2b2e02a3fdf27edc81c0ad946f14a3fe34bae295f1b7a23f5d35a466239726e4457bb200de0344e077c4"
+    },
+    {
+      "kind": "ocr",
+      "file": "eng.traineddata",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/eng.traineddata",
+      "bytes": 4113088,
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "sha512": null
+    },
+    {
+      "kind": "sherpa",
+      "file": "sherpa-onnx-v1.13.8-win-x64-shared-MT-Release-lib.tar.bz2",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-v1.13.8-win-x64-shared-MT-Release-lib.tar.bz2",
+      "bytes": 8032957,
+      "sha256": "b8eedf41bd6d3779218887b48367bb7a3ece5aaa7667f01f69ee823a12b0a9e7",
+      "sha512": null,
+      "subdirectory": "sherpa-onnx-v1.13.8-win-x64-shared-MT-Release-lib/lib"
+    },
+    {
+      "kind": "fp32",
+      "file": "kokoro-multi-lang-v1_0.tar.bz2",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2",
+      "bytes": 349886476,
+      "sha256": "60703707bc05ccd48d60e1eb723f38b07d6e474795a0b6a588d7220400e0f7a4",
+      "sha512": null,
+      "subdirectory": "kokoro-multi-lang-v1_0",
+      "modelFile": "model.onnx"
+    },
+    {
+      "kind": "int8",
+      "file": "kokoro-int8-multi-lang-v1_0.tar.bz2",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2",
+      "bytes": 132353410,
+      "sha256": "72c347230107ef8a31098ec4d468a605244beef5f1ed00db97efa13518800653",
+      "sha512": null,
+      "subdirectory": "kokoro-int8-multi-lang-v1_0",
+      "modelFile": "model.int8.onnx"
+    }
+  ],
+  "runtimeFiles": [
+    "dotnet.exe",
+    "host/fxr/10.0.15/hostfxr.dll",
+    "shared/Microsoft.NETCore.App/10.0.15/coreclr.dll",
+    "shared/Microsoft.NETCore.App/10.0.15/Microsoft.NETCore.App.deps.json",
+    "shared/Microsoft.WindowsDesktop.App/10.0.15/System.Windows.Forms.dll",
+    "shared/Microsoft.WindowsDesktop.App/10.0.15/Microsoft.WindowsDesktop.App.deps.json"
+  ]
+}
